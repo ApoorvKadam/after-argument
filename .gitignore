@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+data/court/labels/
+data/court/turns/
+data/court/results/
+data/court/cache/ledger.jsonl
+data/court/cache/llm/
+data/court/cache/upload/

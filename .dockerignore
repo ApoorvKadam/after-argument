@@ -1,0 +1,7 @@
+.*
+__pycache__
+data/court/labels
+data/court/results
+data/court/cache/ledger.jsonl
+data/court/cache/llm
+data/court/cache/upload

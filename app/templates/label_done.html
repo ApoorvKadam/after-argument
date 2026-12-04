@@ -1,0 +1,77 @@
+{% extends "frame.html" %}
+{% block title %}Your labels · After Argument{% endblock %}
+{% block head_end %}<span>{{ labels.clips | length }} of {{ plan | length }} saved</span>{% endblock %}
+{% macro dot(u) %}<a href="/label/{{ u.n }}" class="ex-dot {{ 'is-done' if u.clip in labels.clips }}" title="Exchange {{ u.n }}{{ ', saved' if u.clip in labels.clips }}"><span class="mono">{{ u.n }}</span></a>{% endmacro %}
+{% block body %}
+{% if plan | selectattr('kind', 'in', ['practice', 'eval']) | list %}
+<div class="label-title">
+  <h1>{% if locked %}Your labels so far{% else %}Labeling is finished{% endif %}</h1>
+  <p>Every answer is saved as you go.{% if not locked %} The model answers are open on the <a href="/agreement">agreement page</a>.{% endif %}</p>
+</div>
+<div class="parts-sets">
+  <div class="parts-col">
+    <section class="card">
+      <h2>Practice, never scored</h2>
+      <div class="dots">{% for u in plan if u.kind == 'practice' %}{{ dot(u) }}{% endfor %}</div>
+    </section>
+    {% for pos in plan | map(attribute='position') | unique | list %}{% if pos %}
+    {% set units = plan | selectattr('position', 'equalto', pos) | list %}
+    <section class="card">
+      <h2>Case {{ units[0].position_n }}: {{ hearings[pos].name }}</h2>
+      {% for s in units | map(attribute='set') | unique | list %}{% set su = units | selectattr('set', 'equalto', s) | list %}
+      <div class="set-row">
+        <span class="set-who">{{ manifest[su[0].clip].justice | who }}{% if s in labels.sets %} <span class="chip done">judged</span>{% endif %}</span>
+        <span class="set-side"><small>to the petitioner's side</small>{% for u in su if manifest[u.clip].side == 'petitioner' %}{{ dot(u) }}{% endfor %}</span>
+        <span class="set-side"><small>to the respondent's side</small>{% for u in su if manifest[u.clip].side == 'respondent' %}{{ dot(u) }}{% endfor %}</span>
+      </div>
+      {% endfor %}
+      <p class="small quiet">Case judgment: {% if pos in labels.positions %}saved{% else %}after the second justice{% endif %}</p>
+    </section>
+    {% endif %}{% endfor %}
+  </div>
+  <div class="parts-col">
+    {% if locked %}
+    {% set evals = plan | rejectattr('kind', 'equalto', 'practice') | list %}
+    {% set todo = evals | rejectattr('clip', 'in', labels.clips) | list %}
+    <section class="card finish checking">
+      <h2>Finish labeling</h2>
+      <ul class="checks">
+        <li class="{{ 'ok' if not todo }}" style="--i: 0"><svg class="i-check" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>{{ evals | length - todo | length }} of {{ evals | length }} scored exchanges saved</span></li>
+        <li class="{{ 'ok' if labels.sets | length >= 6 }}" style="--i: 1"><svg class="i-check" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>{{ labels.sets | length }} of 6 justice judgments</span></li>
+        <li class="{{ 'ok' if labels.positions | length >= 3 }}" style="--i: 2"><svg class="i-check" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>{{ labels.positions | length }} of 3 case judgments</span></li>
+      </ul>
+      {% if todo or labels.sets | length < 6 or labels.positions | length < 3 %}
+      <p class="finish-say">Finishing opens once everything is saved.{% if todo %} Next: <a href="/label/{{ todo[0].n }}">exchange {{ todo[0].n }}</a>.{% endif %}</p>
+      <details class="stop-early">
+        <summary>Stop early on purpose</summary>
+        <form method="post" action="/label/finish">
+          <p>The saved answers are reported as they are and the rest stay unlabeled. Your labels then stay as they are and the model answers open.</p>
+          <label>Type stop to confirm <input name="stop" required pattern="[Ss][Tt][Oo][Pp]" autocomplete="off"></label>
+          <button class="button" type="submit">I have finished labeling: stop here</button>
+        </form>
+      </details>
+      {% else %}
+      <form method="post" action="/label/finish" data-confirm="Open the model answers and lock your labels? They cannot be changed after this.">
+        <button class="button primary" type="submit">I have finished labeling: open the model answers</button>
+      </form>
+      {% endif %}
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% else %}
+{% set todo = plan | rejectattr('clip', 'in', labels.clips) | list %}<div class="done-flat">
+<div class="label-title">
+  <h1>{% if todo %}Your labels on the {{ plan | length }} exchanges{% else %}All {{ plan | length }} exchanges are saved{% endif %}</h1>
+  <p>Every answer is saved as you go. Open an exchange to change its answers.</p>
+</div>
+<div class="parts-sets"><div class="parts-col">
+<section class="card">
+  <h2>Exchanges</h2>
+  <div class="dots">{% for u in plan %}{{ dot(u) }}{% endfor %}</div>
+  <p class="small">{% if todo %}Next: <a href="/label/{{ todo[0].n }}">exchange {{ todo[0].n }}</a>.{% else %}Your answers are compared with the models' answers once labeling is finished; none is shown here.{% endif %}</p>
+</section>
+</div></div>
+</div>
+{% endif %}
+{% endblock %}

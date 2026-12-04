@@ -1,0 +1,70 @@
+{% extends "frame.html" %}
+{% block title %}Agreement · After Argument{% endblock %}
+{% macro cut(b) %}{{ b.low }}{% if b.high != b.low %} to {{ b.high }}{% endif %} of {{ b.k }}{% endmacro %}
+{% block body %}
+<section class="lead">
+  <h1>Evaluation results</h1>
+  {% if report.clips %}<p>I labeled {{ report.five }} exchanges: the five listening questions on the justice's turn alone, the same audio Hume hears, and the side on the whole exchange.{% if report.side_only %} {{ report.side_only }} more are labeled for the side alone and count only for it.{% endif %}</p>
+  {% set dq = report.per_question.get('delivery') %}{% if dq and dq['hume'] and dq['words_and_timing'] %}{% set bq = report.baseline['delivery'] %}{% set ff = report.false_flags %}
+  <p class="ag-lead">On skepticism, the question the review rule runs on, Hume matched the labels on {{ dq['hume'][0] }} of {{ dq['hume'][1] }} exchanges. The transcript reader with words and timing matched {{ dq['words_and_timing'][0] }}, {{ 'the same as' if dq['words_and_timing'][0] == bq.n else ('more than' if dq['words_and_timing'][0] > bq.n else 'fewer than') }} answering "{{ bq.answer }}" every time{% if dq['words_and_timing'][0] != bq.n %} ({{ bq.n }}){% endif %}. Of the {{ ff.of }} exchanges labeled not skeptical, Hume called {{ ff.hume or 'none' }} skeptical and the reader called {{ ff.words_and_timing or 'none' }}.</p>{% endif %}
+  <p class="small quiet">No exchange was chosen using Hume's answers or my labels.</p>
+  {% else %}<p>I label exchanges, and each of the four is compared with my labels, exchange by exchange.</p>{% endif %}
+</section>
+{% if not report.clips %}
+<section class="card empty-state">
+  <h2>The labels are not in yet</h2>
+  <p>Each of the four is compared with my labels, so nothing is scored until they are finished: no counts, no wins and no misses on this page before then.</p>
+</section>
+<section class="ag-plan">
+  <h2 class="block-title">What is compared</h2>
+  <div class="table-wrap"><table class="grid stack">
+    <thead><tr><th>Judged by</th><th>What it uses</th></tr></thead>
+    <tbody>
+      <tr><td>{{ methods['words_and_timing'] }}</td><td>A language model reads the Court's transcript of the whole exchange, with its pauses and turn timing, and answers the five listening questions. In a prompt of its own, it says which side's position the justice's question discusses.</td></tr>
+      <tr><td>{{ methods['words_only'] }}</td><td>The same language model reads the transcript words of the whole exchange, without the timing, and answers the five listening questions. The side comes from the words-and-timing reader.</td></tr>
+      <tr><td>{{ methods['hume'] }}</td><td>Hume hears the justice's turn alone, cut from the exchange, and answers the same five questions. The side comes from the reader, so the two differ only in what is heard.</td></tr>
+      <tr><td>{{ methods['pitch'] }}</td><td>Each justice's pitch against their own usual pitch; no model. The side comes from the reader.</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="block-title">What the labeler answers</h2>
+  <p class="ag-text">The five listening questions, on the justice's turn alone, the same audio Hume hears, and the side on the whole exchange. A mark for any exchange too hard to hear leaves it out of every count. The labeling page shows the case's question presented and the audio, never the fund's side, the money, a transcript or any system's answer.</p>
+  <h2 class="block-title">How it will be scored</h2>
+  <ul class="ag-scores">
+    <li><b>Exchanges.</b> Each of the four ranks the labeled exchanges by its share of listeners who would hear skepticism and flags the top third. The count is how many flagged exchanges the labels mark skeptical, beside what chance would find.</li>
+    <li><b>Each question.</b> How many of each one's top answers match the labels, beside always giving the most common label, on every labeled exchange.</li>
+  </ul>
+</section>
+{% else %}
+{% set s = report.all %}
+<section class="ag-block">
+  <h2 class="block-title">Skeptical exchanges found at the same listening budget</h2>
+  {% if not s.n %}<p>No exchange is labeled with all five listening questions yet, so nothing is ranked.</p>{% else %}
+  <div class="table-wrap"><table class="grid stack">
+    <thead><tr><th>Judged by</th><th class="n">Of the top {{ s.k }} of {{ s.n }}, marked skeptical in the labels</th></tr></thead>
+    <tbody>{% for a in ['hume', 'words_and_timing', 'words_only', 'pitch'] %}
+      <tr><th>{{ methods[a] }}</th><td class="n" data-label="Of the top {{ s.k }}, marked skeptical">{% if a not in report.methods_run %}not run{% elif s.methods[a] %}{{ cut(s.methods[a]) }}{% else %}not available{% endif %}</td></tr>{% endfor %}
+      <tr class="baseline"><th>Expected by chance</th><td class="n" data-label="Of the top {{ s.k }}">about {{ s.chance }} of {{ s.k }}</td></tr>
+    </tbody></table></div>
+  <p class="small quiet">The labels mark {{ s.skeptical }} of {{ s.n }} skeptical. {% if s.ranged %}Where shares tie at the cut-off, the count is a range: the tied exchanges marked skeptical counted last, then first.{% endif %}</p>
+  <p class="small quiet">The main comparison is "{{ methods['hume'] }}" against "{{ methods['words_and_timing'] }}": both take the side from the same reader and use the same rule. Only the five listening answers differ: the reader judges them from the words and timing, Hume from hearing the justice's turn alone. This test measures how well each one finds skeptical delivery in single exchanges. The review queue shows how those judgments would be used; whether they improve a fund's review decisions has not been tested with a portfolio manager.</p>
+  {% endif %}
+</section>
+<section class="ag-block">
+  <h2 class="block-title">Answers that match the labels</h2>
+  <div class="table-wrap"><table class="grid stack">
+    <thead><tr><th>Question</th><th class="n">{{ methods['hume'] }}</th><th class="n">{{ methods['words_and_timing'] }}</th><th class="n">{{ methods['words_only'] }}</th><th class="n base">Most common label</th></tr></thead>
+    <tbody>{% for q, s in questions.items() if q in report.per_question %}{% set b = report.baseline[q] %}<tr><td>{{ s.instructions }}</td>{% for col in ['hume', 'words_and_timing', 'words_only'] %}{% set c = report.per_question[q][col] %}<td class="n" data-label="{{ methods['hume' if col == 'hume' else col] }}">{% if c %}{{ c[0] }} of {{ c[1] }}{% elif col != 'words_and_timing' and q == 'position' %}not asked{% else %}not run{% endif %}</td>{% endfor %}<td class="n base" data-label="Most common label">{{ b.n }} of {{ b.of }} ("{{ b.answer }}")</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="small quiet">Only the transcript reader with words and timing is asked the side; all four take it from that reader.{% if report.excluded_cant_hear %} {{ report.excluded_cant_hear }} exchanges marked too hard to hear are left out of every count.{% endif %}</p>
+</section>
+{% endif %}
+{% set dis = report.disagreements %}{% if report.clips and dis %}
+<section class="ag-block">
+  <h2 class="block-title">Skepticism disagreements</h2>
+  <ul class="disagree">{% for d in dis %}
+    <li><b>{{ d.c.justice | who }} <span class="mono small quiet">{{ d.c.start | clock }}</span></b><span>to the {{ d.c.side }}'s side</span><span>Label: <strong>{{ 'skeptical' if d.label == 'yes' else 'not skeptical' }}</strong></span><span>Hume: <strong>{{ 'skeptical' if d.said == 'yes' else 'not skeptical' }}</strong>{% if d.share is not none %} <span class="small quiet">({{ (d.share * 100) | round | int }}% of listeners would hear skepticism)</span>{% endif %}</span>
+      <button class="play" type="button" data-src="/clips/{{ d.clip }}.mp3" data-start="{{ d.turn[0] if d.turn else 0 }}" data-end="{{ d.turn[1] if d.turn else d.c.seconds }}">Play</button></li>
+  {% endfor %}</ul>
+</section>
+{% endif %}
+{% endblock %}

@@ -22,7 +22,7 @@
     <tbody>
       <tr><td>{{ methods['words_and_timing'] }}</td><td>A language model reads the Court's transcript of the whole exchange, with its pauses and turn timing, and answers the five listening questions. In a prompt of its own, it says which side's position the justice's question discusses.</td></tr>
       <tr><td>{{ methods['words_only'] }}</td><td>The same language model reads the transcript words of the whole exchange, without the timing, and answers the five listening questions. The side comes from the words-and-timing reader.</td></tr>
-      <tr><td>{{ methods['hume'] }}</td><td>Hume hears the justice's turn alone, cut from the exchange, and answers the same five questions. The side comes from the reader, so the two differ only in what is heard.</td></tr>
+      <tr><td>{{ methods['hume'] }}</td><td>Hume hears the justice's turn alone, cut from the exchange, and answers the same five questions. The side comes from the reader, so both use the same side and the same rule.</td></tr>
       <tr><td>{{ methods['pitch'] }}</td><td>Each justice's pitch against their own usual pitch; no model. The side comes from the reader.</td></tr>
     </tbody>
   </table></div>

@@ -6,13 +6,15 @@ Live app: the address and the reviewer access code are in the submission email.
 
 ## The buyer and the decision
 
-The buyer is the portfolio manager of an event-driven fund holding a position whose value depends on a Supreme Court case: a merger that needs a ruling to close, a company facing a large liability, a regulation under challenge. Between the argument and the ruling, often months apart, the manager decides whether to reopen the investment review on that position.
+The buyer is the portfolio manager of an event-driven fund holding a position whose value depends on a Supreme Court case: a merger that needs a ruling to close, a company facing a large liability, a regulation under challenge. Between the argument and the ruling, often months apart, the manager decides whether to reopen the investment review on that position. HFR reports that event-driven funds held $1.59 trillion at the end of June 2026 ([HFR](https://www.hfr.com/media/market-commentary/hedge-fund-industry-asset-growth-shatters-records/), July 23, 2026). Neudata estimates that investment managers spent about $2.8 billion on alternative data in 2025 ([Neudata](https://www.neudata.co/press-release/ai-adoption-is-rising-but-alt-data-vendor-spend-hasn-t-neudata-report-finds), February 23, 2026), and most firms in an Exabel survey allocate $500,000 to $2.5 million a year to it ([Hedgeweek](https://hedgeweek.com/news/hedge-fund-alt-data-spending-set-to-surge-says-new-research), February 10, 2026). That research and alternative-data budget is where I would position After Argument.
 
-That decision costs money in both directions. A missed review leaves a position sized for the old view if the ruling goes against it. A needless review takes a senior analyst off other work for a day or more. After Argument gives them a ranked list on the evening of the argument, with the exchanges to play.
+That decision costs money in both directions. A missed review leaves a position sized for the old view if the ruling goes against it. A needless review takes an analyst off other work; the example below puts that at one analyst day. In a fund's stack, After Argument would prepare the ranked list on the evening of the argument, with the exchanges to play.
+
+In the three pending cases, the parties put the money in their own words: the plan participants who brought Anderson v. Intel say they lost "hundreds of millions of dollars in retirement savings" ([petition](https://www.supremecourt.gov/DocketPDF/25/25-498/380105/20251020175914168_Anderson.Cert%20Petition.pdf), October 20, 2025); Paramount's counsel told the Court the Salazar class means "$250 million of liability in this case alone" ([argument transcript](https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-459_i425.pdf), pages 80 to 81, October 14, 2026); and the oil companies' brief in Suncor says the respondents, Boulder County's commissioners and the City of Boulder, allege "billions of dollars in property damage" ([brief for petitioners](https://www.supremecourt.gov/DocketPDF/25/25-170/408810/20260514091116673_Boulder%20brief%20for%20petitioners%20FINAL.pdf), May 14, 2026).
 
 ## Why a transcript cannot make this decision
 
-The Court posts an official transcript the same day, so every fund can read the words. The words leave out how they were said. "So your position is that the statute covers this?" can be a real request for clarification or open disbelief, and the transcript reads the same either way. Pace, pitch and emphasis change how a listener hears a question. Published research found a statistical relationship between the relative pitch of the justices' questions to each side and their later votes (Dietrich, Enos and Sen, *Political Analysis*, 2019).
+The Court posts an official transcript the same day, so every fund can read the words. The words leave out how they were said. "So your position is that the statute covers this?" can be a real request for clarification or open disbelief, and the transcript reads the same either way. Pace, pitch and emphasis change how a listener hears a question. Published research found a statistical relationship between the relative pitch of the justices' questions to each side and their later votes (Dietrich, Enos and Sen, *Political Analysis*, 2019, [doi:10.1017/pan.2018.47](https://doi.org/10.1017/pan.2018.47)).
 
 After Argument does not try to read votes. It asks a narrower question that a listener can answer and a transcript cannot: toward which side did each justice sound more doubtful?
 
@@ -85,9 +87,9 @@ Hume's terms of service (section 4.2(g)) do not allow publishing performance inf
 
 - **Trigger**: the Court streams argument audio live and posts the recording and the transcript the same day. For each argued case tied to a fund position, a job aligns the transcript to the recording, cuts each justice's turn and each exchange, and sends one request per justice turn with the same five questions, a few at a time, well under Hume's limit of 600 requests a minute.
 - **Combine**: Hume's shares give the listening judgments: skeptical, impatient, open, forceful, and how much can be understood. The transcript reader gives which side's position is discussed. The fund's records give the side it backs and the size of the position, which orders cases with the same action. The rule turns them into a gap and an action per case.
-- **Act**: the portfolio manager and the analyst covering the position get the queue that evening, with the exchanges to play. A language model drafts the memo from the rule's action, Hume's shares and the flagged exchanges. A person decides whether to reopen the review.
-- **Latency and cost**: recorded for each request and summed per argument. At published prices an exchange costs about $0.004 with the reader's side call, so an argument of 100 exchanges costs about 40 cents; it runs as a batch once the recording is posted.
-- **Reliability**: every answer is stored with its run id and the question set that produced it, and an exchange already answered with the same questions is not sent again (cached by audio hash and questions); after a model update that cache is set aside, so the labelled exchanges are answered again. Busy and server errors are retried after the time Hume gives; an unreadable clip is logged and skipped.
+- **Act**: the portfolio manager and the analyst covering the position get the queue that evening, with the exchanges to play. A language model could draft the memo from the rule's action, Hume's shares and the flagged exchanges. A person decides whether to reopen the review.
+- **Latency and cost**: recorded for each request and summed per argument. At published prices and median usage, an exchange costs about $0.003 with the reader's side call, so an argument of 100 exchanges costs about 30 cents; it runs as a batch once the recording is posted.
+- **Reliability**: every answer is stored with its run id and the question set that produced it, and an exchange already answered with the same questions is not sent again (cached by audio hash and questions); because Hume's model can be updated without a change to the API, production would also set that cache aside after an update and answer the labelled exchanges again. Busy and server errors, and dropped connections, are retried up to twice, waiting the time Hume gives when it gives one. Hume bills each request that succeeds and none it rejects with a 4xx error ([billing](https://dev.hume.ai/audio-decisions/docs/billing)); the page does not say how a server error or a dropped connection is billed, so a retried request may be billed more than once. The limits count each request once, not each try. An unreadable clip is logged and skipped.
 - **Monitoring and drift**: latency per request, billed tokens and cost per argument, the share of exchanges each check drops, and each justice's average skeptical share, per argument. After any model update, the labelled exchanges are run again and the thresholds checked before the new answers are used. An analyst labels a small sample each month.
 - **Voice pipelines**: no agent speaks in a courtroom, so Pipecat and LiveKit are not used. The Court's live stream could feed the same cutter during the argument, for a fund that wants the queue before the recording is posted.
 
@@ -97,7 +99,7 @@ Each term: the share of court-dependent exposure that had a fresh review before 
 
 ## A false alarm against a miss
 
-An example with assumed numbers, not a fund's own: a needless review costs about one analyst day, say $1,500. Take a $10 million position that an adverse ruling cuts by 10 percent, a $1 million loss. If a timely review would have led the fund to cut its exposure by a fifth, it avoids about $200,000 of that loss before trading costs, so one missed review costs as much as about 130 needless ones. So the first threshold is low: at 5 points the analyst listens to the exchanges shown, which takes minutes, and chance alone gives a gap that large only about one time in ten in these cases. The second, 10 points, asks for a full review, and chance almost never gives it: none of the 400 ways of splitting Anderson v. Intel's exchanges between the sides reaches it.
+An example with assumed numbers, not a fund's own: a needless review costs about one analyst day, say $1,500. Take a $10 million position that an adverse ruling cuts by 10 percent, a $1 million loss. If a timely review would have led the fund to cut its exposure by a fifth, it avoids about $200,000 of that loss before trading costs; in that case the loss avoided is worth about 130 needless reviews. So the first threshold is low: at 5 points the analyst listens to the exchanges shown, which takes minutes, and chance alone, splitting each justice's exchanges between the sides at random, gives a gap that large only about one time in ten in Anderson v. Intel (38 of its 400 splits) and about one time in seven or eight in Suncor (21,332 of 160,000). The second, 10 points, asks for a full review, and chance almost never gives it: none of the 400 ways of splitting Anderson v. Intel's exchanges between the sides reaches it, and 1,614 of Suncor's 160,000 (1 percent) do.
 
 ## Week one
 
@@ -105,26 +107,27 @@ Shadow mode on the fund's watch list for the current sitting: the queue runs eac
 
 ## Next idea
 
-FDA advisory committee meetings. The same funds hold biotech positions that depend on the committee's vote; panel members question the sponsor in public, recorded sessions. I would test whether doubt shows in how they ask before it shows in how they vote. Event-driven and healthcare funds would pay for it.
+FDA advisory committee meetings. A panel questions a drug's sponsor in a public meeting, some webcast, with transcripts posted afterwards ([FDA](https://www.fda.gov/advisory-committees/about-advisory-committees/common-questions-and-answers-about-fda-advisory-committee-meetings)), and the vote can move the sponsor's stock: in a study of the 2006 meetings, a portfolio of the 12 companies potentially affected by product-specific meetings showed a cumulative abnormal return of about -11 percent over the eleven trading days around the vote announcements ([Golec and Vernon, NBER, 2009](https://www.nber.org/papers/w14932)). I would test whether how the panel asks helps analysts find issues worth checking before the FDA decides. I think healthcare and event-driven funds would pay for it, because those votes move positions they hold.
 
 ## Where Hume falls short
 
-- It answers about a whole clip, so one speaker's turn has to be cut out first (here by the aligned transcript).
-- It does not know which side a question is about; that comes from the transcript.
-- Doubt carried by the words alone, such as a statute read aloud in an even voice, is not in the voice; the transcript reader is the check there.
-- The thresholds need checking against the customer's own listening labels and review decisions; the shares are not calibrated to a fund's decision out of the box.
+- It answers one file at a time, up to 5 minutes long, with no memory of earlier requests ([limits](https://dev.hume.ai/audio-decisions/docs/limits-and-errors), [preparing your audio](https://dev.hume.ai/audio-decisions/docs/preparing-your-audio)). The arguments here run 36 to 107 minutes, so a whole argument cannot be judged at once; each part is judged without the others.
+- Overlapping speech is hard to judge. Hume's docs send a whole recording by default and cut one person out when an answer must not be affected by anyone else's voice. This build takes that second path: it sends each justice's turn as its own file, cut by the aligned transcript, to reduce the influence of counsel's voice.
+- It returns probabilities, with no transcript, reply or explanation ([overview](https://dev.hume.ai/audio-decisions/docs/overview)). The side comes from the transcript of the whole exchange: each exchange starts on the answering counsel's side, and the transcript reader moves it to the other side, or drops it as about neither side, when its answer for that reaches 70 percent or more.
+- Its answers estimate how a panel of listeners would hear the turn, not what a justice thinks or how the case will end.
+- A threshold holds only for the request and the kind of audio it was set on ([interpreting answers](https://dev.hume.ai/audio-decisions/docs/interpreting-answers)), and the model can be updated without a change to the API ([overview](https://dev.hume.ai/audio-decisions/docs/overview)). The labelled exchanges have to be run again after an update before the thresholds are trusted.
 
 ## Cost
 
-At Hume's published price of $0.47 per million input tokens, a justice turn bills about 1,700 tokens, about $0.0008. Everything sent to Hume for this project, every question set and test included: 401 requests, 1,038,400 tokens, $0.49. Every language-model call for the project: $9.64. These totals come from the project's cost ledger, which stays outside the repository.
+At Hume's published price of $0.47 per million input tokens, a justice turn bills about 1,600 tokens, about $0.0007. Through December 2, 2026, everything sent to Hume for this project, every question set and test included: 401 requests, 1,038,400 tokens, $0.49. Every language-model call for the project in that time: $9.97. These totals come from the project's cost ledger, which stays outside the repository.
 
 ## Limits
 
 - Hume's answers are shares of listeners who would give each answer. They are not the chance of any ruling, and neither is the gap.
 - One labeler, 48 exchanges, in four cases. The test measures how well each system finds skeptical delivery in single exchanges; whether the ranked queue improves a fund's review decisions has not been tested with a portfolio manager, and needs a pilot.
-- The fund's side (always the petitioner) and the $100,000 exposure are simulated.
+- The pages read every case from the petitioner's side and use the same position size, $100,000, for every case; in a fund's own copy both come from the fund's records. For a fund on the respondent's side, each gap has its sign reversed.
 - The project's Hume key expires on December 8, 2026 at 4:33 PM Eastern. After that, Upload and ask returns saved answers for the three sample turns only and says so.
-- The public app limits each reviewer's requests per hour, held in memory, and the tokens spent per day. On Render's free plan memory and local files are lost when the service sleeps or restarts, so the daily token count and the total counted against the project's lifetime token cap both start again then.
+- The public app limits each reviewer's requests per hour, held in memory, and the Hume tokens it counts per day.
 
 ## Run it
 
@@ -141,8 +144,8 @@ docker run --rm -v "$PWD":/srv -w /srv after-argument python -m pytest -q       
 | `HUME_API_KEY` | The Hume key. Only the server reads it. |
 | `AA_ACCESS_CODE`, `AA_SECRET` | The reviewer access code, and the secret that signs its cookie. |
 | `AA_KEY_EXPIRES` | When the key stops working (ISO time); after it, Upload and ask serves saved answers only. |
-| `AA_DAILY_TOKENS` | Hume tokens Upload and ask may spend per day (default 80,000, enough for one 10-minute upload). Each request counts at Hume's estimate before it is sent, then at the tokens Hume billed. |
-| `AA_HUME_LIFETIME` | The most Hume tokens this copy may ever spend (default 950,000), counted the same way in its cost ledger. |
+| `AA_DAILY_TOKENS` | Hume tokens Upload and ask counts per day before it refuses more (default 80,000, enough for one 10-minute upload). Each request counts once, at Hume's estimate before it is sent, then at the tokens Hume billed. |
+| `AA_HUME_LIFETIME` | The most Hume tokens this copy counts before it refuses more (default 950,000). |
 | `AA_LABEL_FILES` | The label files for the Agreement view, separated by `:`. Unset, the view shows no figures. |
 | `AA_LABELING`, `AA_LABELS_DIR` | Turn on the labelling pages on a local copy, and where the labels are written. |
 | `AA_CACHE_DIR`, `AA_PURPOSE` | Where answers and the cost ledger are kept, and the run name written beside each billed call. |

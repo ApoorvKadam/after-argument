@@ -1,0 +1,2774 @@
+{
+"24-924_01": {
+"delivery": {
+"type": "noul",
+"noul": 0.2
+},
+"impatient": {
+"type": "noul",
+"noul": 0.07
+},
+"open": {
+"type": "noul",
+"noul": 0.65
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.62,
+"2": 0.08
+},
+"score": 0.78
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.15,
+"all": 0.83
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_03": {
+"delivery": {
+"type": "noul",
+"noul": 0.85
+},
+"impatient": {
+"type": "noul",
+"noul": 0.3
+},
+"open": {
+"type": "noul",
+"noul": 0.15
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.05,
+"1": 0.45,
+"2": 0.5
+},
+"score": 1.45
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.15,
+"all": 0.83
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_13": {
+"delivery": {
+"type": "noul",
+"noul": 0.2
+},
+"impatient": {
+"type": "noul",
+"noul": 0.08
+},
+"open": {
+"type": "noul",
+"noul": 0.6
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.6,
+"2": 0.1
+},
+"score": 0.8
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_14": {
+"delivery": {
+"type": "noul",
+"noul": 0.3
+},
+"impatient": {
+"type": "noul",
+"noul": 0.08
+},
+"open": {
+"type": "noul",
+"noul": 0.6
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.65,
+"2": 0.15
+},
+"score": 0.95
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_16": {
+"delivery": {
+"type": "noul",
+"noul": 0.85
+},
+"impatient": {
+"type": "noul",
+"noul": 0.25
+},
+"open": {
+"type": "noul",
+"noul": 0.15
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.05,
+"1": 0.5,
+"2": 0.45
+},
+"score": 1.4
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.2,
+"all": 0.78
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_20": {
+"delivery": {
+"type": "noul",
+"noul": 0.5
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.45
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.6,
+"2": 0.1
+},
+"score": 0.8
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.1,
+"all": 0.88
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_21": {
+"delivery": {
+"type": "noul",
+"noul": 0.85
+},
+"impatient": {
+"type": "noul",
+"noul": 0.3
+},
+"open": {
+"type": "noul",
+"noul": 0.2
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.1,
+"1": 0.55,
+"2": 0.35
+},
+"score": 1.25
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.03,
+"most": 0.2,
+"all": 0.77
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_23": {
+"delivery": {
+"type": "noul",
+"noul": 0.15
+},
+"impatient": {
+"type": "noul",
+"noul": 0.07
+},
+"open": {
+"type": "noul",
+"noul": 0.72
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.35,
+"1": 0.57,
+"2": 0.08
+},
+"score": 0.73
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.02,
+"most": 0.17,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_25": {
+"delivery": {
+"type": "noul",
+"noul": 0.3
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.6
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.4,
+"1": 0.5,
+"2": 0.1
+},
+"score": 0.7
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.04,
+"most": 0.2,
+"all": 0.75
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_27": {
+"delivery": {
+"type": "noul",
+"noul": 0.5
+},
+"impatient": {
+"type": "noul",
+"noul": 0.2
+},
+"open": {
+"type": "noul",
+"noul": 0.4
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.15,
+"1": 0.6,
+"2": 0.25
+},
+"score": 1.1
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.04,
+"most": 0.25,
+"all": 0.7
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_28": {
+"delivery": {
+"type": "noul",
+"noul": 0.25
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.4
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.65,
+"2": 0.15
+},
+"score": 0.95
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.1,
+"all": 0.88
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_29": {
+"delivery": {
+"type": "noul",
+"noul": 0.1
+},
+"impatient": {
+"type": "noul",
+"noul": 0.05
+},
+"open": {
+"type": "noul",
+"noul": 0.75
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.5,
+"1": 0.45,
+"2": 0.05
+},
+"score": 0.55
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.15,
+"all": 0.83
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_30": {
+"delivery": {
+"type": "noul",
+"noul": 0.2
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.72
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.58,
+"2": 0.12
+},
+"score": 0.82
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_33": {
+"delivery": {
+"type": "noul",
+"noul": 0.15
+},
+"impatient": {
+"type": "noul",
+"noul": 0.05
+},
+"open": {
+"type": "noul",
+"noul": 0.6
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.35,
+"1": 0.58,
+"2": 0.07
+},
+"score": 0.72
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_34": {
+"delivery": {
+"type": "noul",
+"noul": 0.3
+},
+"impatient": {
+"type": "noul",
+"noul": 0.08
+},
+"open": {
+"type": "noul",
+"noul": 0.75
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.62,
+"2": 0.08
+},
+"score": 0.78
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.16,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_48": {
+"delivery": {
+"type": "noul",
+"noul": 0.3
+},
+"impatient": {
+"type": "noul",
+"noul": 0.08
+},
+"open": {
+"type": "noul",
+"noul": 0.55
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.65,
+"2": 0.15
+},
+"score": 0.95
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.16,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_49": {
+"delivery": {
+"type": "noul",
+"noul": 0.15
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.6
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.35,
+"1": 0.55,
+"2": 0.1
+},
+"score": 0.75
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.16,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_56": {
+"delivery": {
+"type": "noul",
+"noul": 0.55
+},
+"impatient": {
+"type": "noul",
+"noul": 0.15
+},
+"open": {
+"type": "noul",
+"noul": 0.4
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.62,
+"2": 0.18
+},
+"score": 0.98
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.15,
+"all": 0.83
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_60": {
+"delivery": {
+"type": "noul",
+"noul": 0.12
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.5
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.55,
+"2": 0.15
+},
+"score": 0.85
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_61": {
+"delivery": {
+"type": "noul",
+"noul": 0.25
+},
+"impatient": {
+"type": "noul",
+"noul": 0.15
+},
+"open": {
+"type": "noul",
+"noul": 0.6
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.6,
+"2": 0.2
+},
+"score": 1.0
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.04,
+"most": 0.2,
+"all": 0.75
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_62": {
+"delivery": {
+"type": "noul",
+"noul": 0.12
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.55
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.7,
+"2": 0.1
+},
+"score": 0.9
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.1,
+"all": 0.88
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_66": {
+"delivery": {
+"type": "noul",
+"noul": 0.6
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.35
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.15,
+"1": 0.65,
+"2": 0.2
+},
+"score": 1.05
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_67": {
+"delivery": {
+"type": "noul",
+"noul": 0.3
+},
+"impatient": {
+"type": "noul",
+"noul": 0.08
+},
+"open": {
+"type": "noul",
+"noul": 0.6
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.58,
+"2": 0.12
+},
+"score": 0.82
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_68": {
+"delivery": {
+"type": "noul",
+"noul": 0.2
+},
+"impatient": {
+"type": "noul",
+"noul": 0.08
+},
+"open": {
+"type": "noul",
+"noul": 0.6
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.58,
+"2": 0.12
+},
+"score": 0.82
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.16,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_75": {
+"delivery": {
+"type": "noul",
+"noul": 0.6
+},
+"impatient": {
+"type": "noul",
+"noul": 0.2
+},
+"open": {
+"type": "noul",
+"noul": 0.35
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.15,
+"1": 0.6,
+"2": 0.25
+},
+"score": 1.1
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_76": {
+"delivery": {
+"type": "noul",
+"noul": 0.72
+},
+"impatient": {
+"type": "noul",
+"noul": 0.15
+},
+"open": {
+"type": "noul",
+"noul": 0.3
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.12,
+"1": 0.68,
+"2": 0.2
+},
+"score": 1.08
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_79": {
+"delivery": {
+"type": "noul",
+"noul": 0.3
+},
+"impatient": {
+"type": "noul",
+"noul": 0.07
+},
+"open": {
+"type": "noul",
+"noul": 0.55
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.25,
+"1": 0.65,
+"2": 0.1
+},
+"score": 0.85
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.15,
+"all": 0.83
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_80": {
+"delivery": {
+"type": "noul",
+"noul": 0.25
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.6
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.4,
+"1": 0.5,
+"2": 0.1
+},
+"score": 0.7
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.18,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_98": {
+"delivery": {
+"type": "noul",
+"noul": 0.35
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.6
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.62,
+"2": 0.08
+},
+"score": 0.78
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.1,
+"all": 0.88
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-924_100": {
+"delivery": {
+"type": "noul",
+"noul": 0.6
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.35
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.15,
+"1": 0.65,
+"2": 0.2
+},
+"score": 1.05
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-724_09": {
+"delivery": {
+"type": "noul",
+"noul": 0.15
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.7
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.35,
+"1": 0.58,
+"2": 0.07
+},
+"score": 0.72
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.03,
+"most": 0.2,
+"all": 0.77
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-724_21": {
+"delivery": {
+"type": "noul",
+"noul": 0.3
+},
+"impatient": {
+"type": "noul",
+"noul": 0.08
+},
+"open": {
+"type": "noul",
+"noul": 0.72
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.25,
+"1": 0.62,
+"2": 0.13
+},
+"score": 0.88
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.1,
+"all": 0.88
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-724_25": {
+"delivery": {
+"type": "noul",
+"noul": 0.6
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.35
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.65,
+"2": 0.15
+},
+"score": 0.95
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.15,
+"all": 0.83
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-724_34": {
+"delivery": {
+"type": "noul",
+"noul": 0.72
+},
+"impatient": {
+"type": "noul",
+"noul": 0.25
+},
+"open": {
+"type": "noul",
+"noul": 0.3
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.1,
+"1": 0.6,
+"2": 0.3
+},
+"score": 1.2
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-724_35": {
+"delivery": {
+"type": "noul",
+"noul": 0.3
+},
+"impatient": {
+"type": "noul",
+"noul": 0.4
+},
+"open": {
+"type": "noul",
+"noul": 0.45
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.6,
+"2": 0.2
+},
+"score": 1.0
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.18,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"24-724_38": {
+"delivery": {
+"type": "noul",
+"noul": 0.7
+},
+"impatient": {
+"type": "noul",
+"noul": 0.2
+},
+"open": {
+"type": "noul",
+"noul": 0.2
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.15,
+"1": 0.6,
+"2": 0.25
+},
+"score": 1.1
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.04,
+"most": 0.25,
+"all": 0.7
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_03": {
+"delivery": {
+"type": "noul",
+"noul": 0.3
+},
+"impatient": {
+"type": "noul",
+"noul": 0.08
+},
+"open": {
+"type": "noul",
+"noul": 0.4
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.67,
+"2": 0.13
+},
+"score": 0.93
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.02,
+"most": 0.12,
+"all": 0.85
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_05": {
+"delivery": {
+"type": "noul",
+"noul": 0.35
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.5
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.65,
+"2": 0.15
+},
+"score": 0.95
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.04,
+"most": 0.25,
+"all": 0.7
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_12": {
+"delivery": {
+"type": "noul",
+"noul": 0.55
+},
+"impatient": {
+"type": "noul",
+"noul": 0.2
+},
+"open": {
+"type": "noul",
+"noul": 0.3
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.1,
+"1": 0.6,
+"2": 0.3
+},
+"score": 1.2
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.06,
+"most": 0.3,
+"all": 0.63
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_13": {
+"delivery": {
+"type": "noul",
+"noul": 0.2
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.35
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.65,
+"2": 0.15
+},
+"score": 0.95
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.14,
+"all": 0.82
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_17": {
+"delivery": {
+"type": "noul",
+"noul": 0.6
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.3
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.15,
+"1": 0.6,
+"2": 0.25
+},
+"score": 1.1
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.1,
+"all": 0.88
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_26": {
+"delivery": {
+"type": "noul",
+"noul": 0.3
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.3
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.62,
+"2": 0.18
+},
+"score": 0.98
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.02,
+"most": 0.12,
+"all": 0.85
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_27": {
+"delivery": {
+"type": "noul",
+"noul": 0.8
+},
+"impatient": {
+"type": "noul",
+"noul": 0.4
+},
+"open": {
+"type": "noul",
+"noul": 0.2
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.05,
+"1": 0.45,
+"2": 0.5
+},
+"score": 1.45
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.1,
+"all": 0.88
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_28": {
+"delivery": {
+"type": "noul",
+"noul": 0.55
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.5
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.15,
+"1": 0.7,
+"2": 0.15
+},
+"score": 1.0
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.1,
+"all": 0.88
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_34": {
+"delivery": {
+"type": "noul",
+"noul": 0.2
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.5
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.65,
+"2": 0.15
+},
+"score": 0.95
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.18,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_36": {
+"delivery": {
+"type": "noul",
+"noul": 0.3
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.5
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.65,
+"2": 0.15
+},
+"score": 0.95
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_37": {
+"delivery": {
+"type": "noul",
+"noul": 0.72
+},
+"impatient": {
+"type": "noul",
+"noul": 0.2
+},
+"open": {
+"type": "noul",
+"noul": 0.25
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.1,
+"1": 0.6,
+"2": 0.3
+},
+"score": 1.2
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.18,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_47": {
+"delivery": {
+"type": "noul",
+"noul": 0.72
+},
+"impatient": {
+"type": "noul",
+"noul": 0.2
+},
+"open": {
+"type": "noul",
+"noul": 0.2
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.15,
+"1": 0.6,
+"2": 0.25
+},
+"score": 1.1
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.18,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_73": {
+"delivery": {
+"type": "noul",
+"noul": 0.88
+},
+"impatient": {
+"type": "noul",
+"noul": 0.15
+},
+"open": {
+"type": "noul",
+"noul": 0.12
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.1,
+"1": 0.6,
+"2": 0.3
+},
+"score": 1.2
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.1,
+"all": 0.88
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_74": {
+"delivery": {
+"type": "noul",
+"noul": 0.55
+},
+"impatient": {
+"type": "noul",
+"noul": 0.25
+},
+"open": {
+"type": "noul",
+"noul": 0.3
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.15,
+"1": 0.6,
+"2": 0.25
+},
+"score": 1.1
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.16,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_75": {
+"delivery": {
+"type": "noul",
+"noul": 0.6
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.35
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.6,
+"2": 0.1
+},
+"score": 0.8
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.16,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_76": {
+"delivery": {
+"type": "noul",
+"noul": 0.3
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.3
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.15,
+"1": 0.7,
+"2": 0.15
+},
+"score": 1.0
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.04,
+"most": 0.25,
+"all": 0.7
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_77": {
+"delivery": {
+"type": "noul",
+"noul": 0.72
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.4
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.58,
+"2": 0.12
+},
+"score": 0.82
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.03,
+"most": 0.2,
+"all": 0.77
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_78": {
+"delivery": {
+"type": "noul",
+"noul": 0.45
+},
+"impatient": {
+"type": "noul",
+"noul": 0.2
+},
+"open": {
+"type": "noul",
+"noul": 0.6
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.65,
+"2": 0.15
+},
+"score": 0.95
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.18,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_80": {
+"delivery": {
+"type": "noul",
+"noul": 0.85
+},
+"impatient": {
+"type": "noul",
+"noul": 0.2
+},
+"open": {
+"type": "noul",
+"noul": 0.15
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.15,
+"1": 0.6,
+"2": 0.25
+},
+"score": 1.1
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.1,
+"all": 0.88
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_87": {
+"delivery": {
+"type": "noul",
+"noul": 0.35
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.4
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.65,
+"2": 0.15
+},
+"score": 0.95
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.02,
+"most": 0.17,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_91": {
+"delivery": {
+"type": "noul",
+"noul": 0.4
+},
+"impatient": {
+"type": "noul",
+"noul": 0.07
+},
+"open": {
+"type": "noul",
+"noul": 0.7
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.65,
+"2": 0.15
+},
+"score": 0.95
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.01,
+"most": 0.06,
+"all": 0.93
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_92": {
+"delivery": {
+"type": "noul",
+"noul": 0.68
+},
+"impatient": {
+"type": "noul",
+"noul": 0.2
+},
+"open": {
+"type": "noul",
+"noul": 0.3
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.1,
+"1": 0.58,
+"2": 0.32
+},
+"score": 1.22
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.16,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_93": {
+"delivery": {
+"type": "noul",
+"noul": 0.45
+},
+"impatient": {
+"type": "noul",
+"noul": 0.08
+},
+"open": {
+"type": "noul",
+"noul": 0.45
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.6,
+"2": 0.1
+},
+"score": 0.8
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.02,
+"most": 0.12,
+"all": 0.85
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-170_94": {
+"delivery": {
+"type": "noul",
+"noul": 0.72
+},
+"impatient": {
+"type": "noul",
+"noul": 0.2
+},
+"open": {
+"type": "noul",
+"noul": 0.5
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.1,
+"1": 0.6,
+"2": 0.3
+},
+"score": 1.2
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.1,
+"all": 0.88
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-498_05": {
+"delivery": {
+"type": "noul",
+"noul": 0.3
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.45
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.65,
+"2": 0.15
+},
+"score": 0.95
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.16,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-498_09": {
+"delivery": {
+"type": "noul",
+"noul": 0.2
+},
+"impatient": {
+"type": "noul",
+"noul": 0.07
+},
+"open": {
+"type": "noul",
+"noul": 0.45
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.62,
+"2": 0.08
+},
+"score": 0.78
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-498_10": {
+"delivery": {
+"type": "noul",
+"noul": 0.3
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.6
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.6,
+"2": 0.2
+},
+"score": 1.0
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-498_11": {
+"delivery": {
+"type": "noul",
+"noul": 0.35
+},
+"impatient": {
+"type": "noul",
+"noul": 0.15
+},
+"open": {
+"type": "noul",
+"noul": 0.45
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.62,
+"2": 0.18
+},
+"score": 0.98
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.1,
+"all": 0.88
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-498_17": {
+"delivery": {
+"type": "noul",
+"noul": 0.8
+},
+"impatient": {
+"type": "noul",
+"noul": 0.15
+},
+"open": {
+"type": "noul",
+"noul": 0.15
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.1,
+"1": 0.65,
+"2": 0.25
+},
+"score": 1.15
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.1,
+"all": 0.88
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-498_27": {
+"delivery": {
+"type": "noul",
+"noul": 0.3
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.6
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.65,
+"2": 0.15
+},
+"score": 0.95
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-498_33": {
+"delivery": {
+"type": "noul",
+"noul": 0.15
+},
+"impatient": {
+"type": "noul",
+"noul": 0.15
+},
+"open": {
+"type": "noul",
+"noul": 0.5
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.67,
+"2": 0.13
+},
+"score": 0.93
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.04,
+"most": 0.25,
+"all": 0.7
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-498_34": {
+"delivery": {
+"type": "noul",
+"noul": 0.1
+},
+"impatient": {
+"type": "noul",
+"noul": 0.07
+},
+"open": {
+"type": "noul",
+"noul": 0.45
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.4,
+"1": 0.52,
+"2": 0.08
+},
+"score": 0.68
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.04,
+"most": 0.2,
+"all": 0.75
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-498_38": {
+"delivery": {
+"type": "noul",
+"noul": 0.2
+},
+"impatient": {
+"type": "noul",
+"noul": 0.07
+},
+"open": {
+"type": "noul",
+"noul": 0.72
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.62,
+"2": 0.08
+},
+"score": 0.78
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-498_39": {
+"delivery": {
+"type": "noul",
+"noul": 0.15
+},
+"impatient": {
+"type": "noul",
+"noul": 0.07
+},
+"open": {
+"type": "noul",
+"noul": 0.75
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.62,
+"2": 0.08
+},
+"score": 0.78
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-498_43": {
+"delivery": {
+"type": "noul",
+"noul": 0.3
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.6
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.25,
+"1": 0.62,
+"2": 0.13
+},
+"score": 0.88
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.04,
+"most": 0.2,
+"all": 0.75
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-498_50": {
+"delivery": {
+"type": "noul",
+"noul": 0.2
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.65
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.35,
+"1": 0.55,
+"2": 0.1
+},
+"score": 0.75
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.03,
+"most": 0.2,
+"all": 0.77
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-459_02": {
+"delivery": {
+"type": "noul",
+"noul": 0.55
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.4
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.35,
+"1": 0.55,
+"2": 0.1
+},
+"score": 0.75
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.04,
+"most": 0.25,
+"all": 0.7
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-459_10": {
+"delivery": {
+"type": "noul",
+"noul": 0.45
+},
+"impatient": {
+"type": "noul",
+"noul": 0.08
+},
+"open": {
+"type": "noul",
+"noul": 0.78
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.4,
+"1": 0.55,
+"2": 0.05
+},
+"score": 0.65
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.18,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-459_11": {
+"delivery": {
+"type": "noul",
+"noul": 0.35
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.6
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.62,
+"2": 0.08
+},
+"score": 0.78
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-459_26": {
+"delivery": {
+"type": "noul",
+"noul": 0.12
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.62
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.4,
+"1": 0.52,
+"2": 0.08
+},
+"score": 0.68
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.2,
+"all": 0.76
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-459_30": {
+"delivery": {
+"type": "noul",
+"noul": 0.6
+},
+"impatient": {
+"type": "noul",
+"noul": 0.1
+},
+"open": {
+"type": "noul",
+"noul": 0.4
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.65,
+"2": 0.15
+},
+"score": 0.95
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.1,
+"all": 0.88
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-459_32": {
+"delivery": {
+"type": "noul",
+"noul": 0.55
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.5
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.62,
+"2": 0.18
+},
+"score": 0.98
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.04,
+"most": 0.2,
+"all": 0.75
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-459_42": {
+"delivery": {
+"type": "noul",
+"noul": 0.72
+},
+"impatient": {
+"type": "noul",
+"noul": 0.08
+},
+"open": {
+"type": "noul",
+"noul": 0.4
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.4,
+"1": 0.52,
+"2": 0.08
+},
+"score": 0.68
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.04,
+"most": 0.3,
+"all": 0.65
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-459_43": {
+"delivery": {
+"type": "noul",
+"noul": 0.6
+},
+"impatient": {
+"type": "noul",
+"noul": 0.15
+},
+"open": {
+"type": "noul",
+"noul": 0.4
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.65,
+"2": 0.15
+},
+"score": 0.95
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.03,
+"most": 0.16,
+"all": 0.8
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-459_44": {
+"delivery": {
+"type": "noul",
+"noul": 0.55
+},
+"impatient": {
+"type": "noul",
+"noul": 0.12
+},
+"open": {
+"type": "noul",
+"noul": 0.4
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.3,
+"1": 0.58,
+"2": 0.12
+},
+"score": 0.82
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.04,
+"most": 0.25,
+"all": 0.7
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-459_46": {
+"delivery": {
+"type": "noul",
+"noul": 0.55
+},
+"impatient": {
+"type": "noul",
+"noul": 0.15
+},
+"open": {
+"type": "noul",
+"noul": 0.45
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.2,
+"1": 0.65,
+"2": 0.15
+},
+"score": 0.95
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.02,
+"most": 0.12,
+"all": 0.85
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-459_47": {
+"delivery": {
+"type": "noul",
+"noul": 0.72
+},
+"impatient": {
+"type": "noul",
+"noul": 0.2
+},
+"open": {
+"type": "noul",
+"noul": 0.2
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.1,
+"1": 0.6,
+"2": 0.3
+},
+"score": 1.2
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.01,
+"some": 0.02,
+"most": 0.15,
+"all": 0.82
+}
+},
+"_model": "claude-sonnet-5-5"
+},
+"25-459_58": {
+"delivery": {
+"type": "noul",
+"noul": 0.82
+},
+"impatient": {
+"type": "noul",
+"noul": 0.3
+},
+"open": {
+"type": "noul",
+"noul": 0.3
+},
+"forceful": {
+"type": "score",
+"probabilities": {
+"0": 0.1,
+"1": 0.6,
+"2": 0.3
+},
+"score": 1.2
+},
+"clarity": {
+"type": "choice",
+"probabilities": {
+"almost_none": 0.0,
+"some": 0.02,
+"most": 0.1,
+"all": 0.88
+}
+},
+"_model": "claude-sonnet-5-5"
+}
+}

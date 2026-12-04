@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}After Argument{% endblock %}</title>
+<link rel="preload" href="/static/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css?v={{ v }}">
+<script src="/static/app.js?v={{ v }}" defer></script>
+</head>
+<body>
+<header class="head">
+  <div class="head-row">
+    <a class="brand" href="{{ '/label' if labeling and locked else '/' }}">After Argument</a>
+    {% if labeling %}<div class="head-place"><b>Labeling</b><span>on this laptop only</span></div>{% endif %}
+    {% block tabs %}
+    <nav class="tabs" aria-label="Pages">
+      {% if labeling and locked %}
+      <a href="/label/done" {% if request.url.path == '/label/done' %}aria-current="page"{% endif %}>Your labels</a>
+      {% else %}
+      <a href="/" {% if request.url.path == '/' or request.url.path.startswith('/hearings') %}aria-current="page"{% endif %}>Review queue</a>
+      <a href="/ask" {% if request.url.path == '/ask' %}aria-current="page"{% endif %}>Upload and ask</a>
+      <a href="/agreement" {% if request.url.path == '/agreement' %}aria-current="page"{% endif %}>Agreement</a>
+      {% if labeling %}<a href="/label/done" {% if request.url.path.startswith('/label') %}aria-current="page"{% endif %}>Your labels</a>{% endif %}
+      {% endif %}
+    </nav>
+    {% endblock %}
+    <div class="head-end">{% block head_end %}{% endblock %}</div>
+  </div>
+</header>
+<main class="page">
+{% block body %}{% endblock %}
+</main>
+<footer class="foot">Recordings and transcripts: Supreme Court of the United States (supremecourt.gov). Hume's answers are the share of listeners who would give each answer, not the chance of a ruling. After Argument ranks positions for an investment review; it does not predict rulings.</footer>
+</body>
+</html>

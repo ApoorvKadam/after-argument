@@ -1,0 +1,108 @@
+{
+  "context": "This is an excerpt from a United States Supreme Court oral argument. A justice questions an attorney presenting one side of a case. Assess the exchange and its audible delivery. A challenging question may be exploratory: a question is not skeptical merely because it is forceful. Do not infer a final vote, personal motives, political beliefs or the eventual ruling.",
+  "questions": {
+    "delivery": {
+      "type": "noul",
+      "instructions": "Does the justice sound skeptical of the position being discussed?",
+      "criteria": {
+        "true": "The justice sounds doubtful of the position or presses against it.",
+        "false": "The justice sounds neutral, exploratory or supportive; a forceful question can still be exploratory."
+      }
+    },
+    "emphasis": {
+      "type": "score",
+      "instructions": "How emphatically does the justice deliver the question?",
+      "criteria": [
+        "Not at all emphatic",
+        "2",
+        "3",
+        "4",
+        "Extremely emphatic"
+      ]
+    },
+    "position": {
+      "type": "choice",
+      "instructions": "Which side's position is being discussed in the justice's question?",
+      "criteria": [
+        {
+          "name": "addressed",
+          "description": "The addressed counsel's position: the side of the attorney answering"
+        },
+        {
+          "name": "opposing",
+          "description": "The opposing side's position: the side that is not answering"
+        },
+        {
+          "name": "neither",
+          "description": "Neither side's position: a procedural or factual question"
+        },
+        {
+          "name": "cannot_judge",
+          "description": "Cannot judge from this excerpt"
+        }
+      ]
+    },
+    "answered": {
+      "type": "choice",
+      "instructions": "Does counsel directly answer the justice's question?",
+      "criteria": [
+        {
+          "name": "direct",
+          "description": "Direct answer"
+        },
+        {
+          "name": "partial",
+          "description": "Partial answer"
+        },
+        {
+          "name": "none",
+          "description": "No answer: counsel avoids or does not reach the question"
+        },
+        {
+          "name": "cannot_judge",
+          "description": "Cannot judge from this excerpt"
+        }
+      ]
+    },
+    "concede": {
+      "type": "choice",
+      "instructions": "Does counsel concede the point raised by the justice?",
+      "criteria": [
+        {
+          "name": "yes",
+          "description": "Yes: counsel accepts the point raised"
+        },
+        {
+          "name": "no",
+          "description": "No: counsel does not accept the point"
+        },
+        {
+          "name": "cannot_judge",
+          "description": "Cannot judge from this excerpt"
+        }
+      ]
+    },
+    "clarity": {
+      "type": "choice",
+      "instructions": "Can the justice and counsel be understood?",
+      "criteria": [
+        {
+          "name": "both_clear",
+          "description": "Both clear"
+        },
+        {
+          "name": "justice_unclear",
+          "description": "The justice is unclear"
+        },
+        {
+          "name": "counsel_unclear",
+          "description": "Counsel is unclear or missing"
+        },
+        {
+          "name": "neither_clear",
+          "description": "Neither is clear"
+        }
+      ]
+    }
+  }
+}

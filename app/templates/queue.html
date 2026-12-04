@@ -1,0 +1,68 @@
+{% extends "frame.html" %}
+{% block title %}Review queue · After Argument{% endblock %}
+{% macro action(cat) %}<span class="action action-{{ cat | replace(' ', '-') }}">{{ {'priority': 'Reopen review', 'listen': 'Listen before deciding', 'none': 'Keep monitoring', 'insufficient': 'Not enough evidence', 'pitch ranking': 'Pitch ranking'}[cat] }}</span>{% endmacro %}
+{% macro gapbar(g, labels=true) %}<span class="gapbar{{ '' if labels else ' is-small' }}" aria-hidden="true"><i style="left: 50%"></i><i class="t" style="left: 62.5%"></i><i class="t" style="left: 75%"></i>{% if g is not none %}<b style="left: {{ ([[(g + 0.2) / 0.4, 0] | max, 1] | min * 100) | round(1) }}%"></b>{% endif %}{% if labels %}<s style="left: 50%">0</s><s style="left: 62.5%">5 listen</s><s style="left: 75%">10 reopen</s>{% endif %}</span>{% endmacro %}
+{% block body %}
+<section class="hero-ex">
+  <div class="hero-copy">
+    <h1>Investment review queue</h1>
+    <p>After Argument listens to each justice's questions to each side of a pending case and ranks court-dependent positions for an investment review. It reads how a question sounds as well as what it says, and it never predicts the ruling.</p>
+  </div>
+  {% if hero %}
+  <figure class="card example">
+    <div class="ex-main">
+    <figcaption><b>{{ hero.justice | who }}</b> questions counsel for the {{ hero.side }} · {{ hero.hearing.name }} · <span class="mono">{{ hero.start | clock }}</span></figcaption>
+    <div class="player" data-wave="full" data-start="0" data-end="{{ hero.seconds }}">
+      <audio preload="none" data-start="0" data-end="{{ hero.seconds }}" src="/clips/{{ hero.clip }}.mp3"></audio>
+      <button class="player-toggle" type="button" aria-label="Play this exchange"><svg class="i-play" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        <svg class="i-pause" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg></button>
+      <div class="wave"><svg viewBox="0 0 {{ hero.wave | length * 4 }} 40" preserveAspectRatio="none" aria-hidden="true">{% for hgt in hero.wave %}{% set px = [2, hgt * 38] | max %}<rect class="heard" x="{{ loop.index0 * 4 }}" y="{{ ((40 - px) / 2) | round(2) }}" width="2.6" height="{{ px | round(2) }}" rx="1"></rect>{% endfor %}</svg>
+        <input class="player-seek" type="range" min="0" max="{{ hero.seconds }}" step="0.1" value="0" aria-label="Position in this exchange"></div>
+      <span class="player-clock"><b class="player-now">0:00</b> / {{ hero.seconds | clock }}</span>
+    </div>
+    <blockquote class="ex-lines"{% if hero.timing %} data-switch="{{ (0.3 + hero.timing.justice_s + hero.timing.pause_s / 2) | round(2) }}"{% endif %}><p><b>Justice</b> {{ hero.justice_text[:260] }}{% if hero.justice_text | length > 260 %}…{% endif %}</p><p><b>Counsel</b> {{ hero.counsel_text[:200] }}{% if hero.counsel_text | length > 200 %}…{% endif %}</p></blockquote>
+    <p class="small quiet">The same exchange, judged from words, timing and audio. Chosen by a fixed rule: in a decided hearing, the exchange where listening rated skepticism furthest above the reader with timing. Which reading is right is for the labels to decide (see Agreement); this exchange shows the difference, not a result.</p>
+    </div>
+    <div class="ex-side">
+    <h2 class="ex-side-title">Does the justice sound skeptical?</h2>
+    <dl class="ledger">
+      <div><dt>{{ methods['words_only'] }}</dt><dd><b class="mono">{{ hero.answers.words_only | pct }}</b> its estimate from the words</dd></div>
+      <div><dt>{{ methods['words_and_timing'] }}</dt><dd><b class="mono">{{ hero.answers.words_and_timing | pct }}</b> its estimate from the words and pauses</dd></div>
+      <div class="listen"><dt>{{ methods['hume'] }}</dt><dd><b class="mono">{{ hero.answers.hume | pct }}</b> of listeners would hear skepticism</dd></div>
+      <div><dt>{{ methods['pitch'] }}</dt><dd>{% if hero.pitch is not none %}<b class="mono">{{ '%+.1f' | format(hero.pitch) }} SD</b> from this justice's usual pitch{% else %}not measured{% endif %}</dd></div>
+    </dl>
+    </div>
+  </figure>
+  {% endif %}
+</section>
+<section class="queue-head">
+  <div><h2>Argued, not yet decided</h2><p class="small">A fund backs the petitioner in each case. {% if by == 'pitch' %}Ranked by how much higher each justice's pitch ran toward the petitioner's side than toward the respondent's, in standard deviations of that justice's usual pitch, averaged over the justices scored. Pitch only ranks; it sets no action.{% else %}Ranked by how many more listeners would hear doubt toward the petitioner's side than toward the respondent's, in points: one point is one percentage point of listeners, averaged over the justices scored. 5 points or more: listen before deciding. 10 or more: reopen the review.{% endif %} <b>Not a prediction of the ruling.</b></p></div>
+  <div class="judged-by"><span>Skepticism judged by</span><nav class="method-switch" aria-label="Skepticism judged by">{% for key, label in methods.items() %}<a href="?by={{ key }}" {% if by == key %}aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav></div>
+</section>
+{% if not ran %}<p class="notice small">These answers are not in yet.</p>{% endif %}
+<ol class="case-cards">
+{% for r in pending %}
+  <li class="card case-card">
+    <a href="/hearings/{{ r.docket }}?by={{ by }}">
+      <span class="cc-rank mono">{{ "–" if r.category == "insufficient" else loop.index }}</span>
+      <span class="cc-name"><b>{{ r.hearing.name }}</b><small>No. <span class="mono">{{ r.docket }}</span> · argued {{ r.hearing.argued | date }} · ruling due by the end of the term (June 2027)</small></span>
+      <span class="cc-notes small">{% if r.signals %}<span class="signals"><span></span><span>Impatient</span><span>Open</span><span>Forceful</span>{% for side in ['petitioner', 'respondent'] %}<span>{{ side | capitalize }}'s side</span>{% for q in ['impatient', 'open', 'forceful'] %}<b class="mono">{{ r.signals[side][q] | pct }}</b>{% endfor %}{% endfor %}</span>{% endif %}{% if r.coverage and by == 'hume' %}<span>{{ methods['words_and_timing'] }}: not enough evidence ({{ 'the clarity check' if r.coverage.by_clarity == r.coverage.dropped else 'the checks' }} dropped {{ r.coverage.dropped }} of {{ r.coverage.of }})</span>{% endif %}</span>
+      <span class="cc-figure"><span class="mono">{% if r.gap is not none %}{{ r.gap | gapfmt(by) }}{% else %}–{% endif %}</span>{% if by != 'pitch' %}{{ gapbar(r.gap) }}{% endif %}<small>{{ r.pool }} exchanges; {{ r.eligible }} of the {{ r.justices | length }} justices scored had enough clear exchanges</small></span>
+      <span class="cc-action">{{ action(r.category) }}{% if r.changed and by == 'hume' %}<i class="accent-mark" title="Listening changed the action compared with the transcript reader, words and timing"></i>{% endif %}</span>
+    </a>
+  </li>
+{% endfor %}
+</ol>
+<div class="queue-notes small">
+  <p><b>Where the thresholds sit.</b> A missed review leaves a position exposed if the ruling goes against it (a simulated ${{ "{:,}".format(pending[0].hearing.exposure if pending else 100000) }} per position here); a needless review costs analyst time. So listening starts at 5 points, a gap chance alone gives about one time in ten in these cases, and a full review at 10, which chance almost never gives.</p>
+  <p><b>Behind each rank.</b> Over the exchanges that made the gap, the share of listeners who would hear the justice as impatient, as open and exploratory, and as forceful, toward each side. They help a reviewer read the rank; the rule does not use them.</p>
+  <p><i class="accent-mark" aria-hidden="true"></i> marks a case where listening changed the action compared with the transcript reader given the words and timing, when both reached an action. Where the reader has not enough evidence, the cause is the clarity check: a transcript reader cannot judge how clearly the justice can be heard, so the check drops some of its exchanges.</p>
+</div>
+<section class="decided">
+  <h2>Argued in November 2025 and since decided, to check the method</h2>
+  <div class="table-wrap"><table class="grid stack"><thead><tr><th>Case</th><th>Argued</th><th class="n">Gap toward the petitioner</th><th>Action</th></tr></thead><tbody>
+  {% for r in decided if r.pool %}<tr><td><a href="/hearings/{{ r.docket }}?by={{ by }}">{{ r.hearing.name }}</a> <small>No. <span class="mono">{{ r.docket }}</span>{% if r.justices | length == 1 %} · one justice, 6 exchanges{% endif %}</small></td><td data-label="Argued">{{ r.hearing.argued | date }}</td><td class="n mono" data-label="Gap toward the petitioner">{% if r.gap is not none %}{{ r.gap | gapfmt(by) }}{% else %}–{% endif %}</td><td data-label="Action">{{ action(r.category) }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% set unscored = decided | rejectattr('pool') | list %}{% if unscored %}<p class="small quiet">{{ unscored | length }} more decided hearings were cut into exchanges but not scored, so they are not listed.</p>{% endif %}
+</section>
+{% endblock %}

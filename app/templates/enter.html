@@ -1,0 +1,15 @@
+{% extends "frame.html" %}
+{% block title %}Enter · After Argument{% endblock %}
+{% block tabs %}{% endblock %}
+{% block body %}
+<section class="enter card">
+  <h1>After Argument</h1>
+  <p>Review court-dependent investments after oral argument, using evidence from what the justices said and how they said it.</p>
+  <form method="post" action="/enter" class="enter-form">
+    <label>Access code <input name="code" autocomplete="off" required></label>
+    <button class="button primary" type="submit">Enter</button>
+  </form>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  <p class="quiet small">The access code is in the submission email.</p>
+</section>
+{% endblock %}

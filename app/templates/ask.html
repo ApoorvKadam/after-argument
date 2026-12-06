@@ -1,0 +1,56 @@
+{% extends "frame.html" %}
+{% block title %}Upload and ask · After Argument{% endblock %}
+{% block body %}
+<section class="lead">
+  <h1>Upload a justice's turn and ask Hume</h1>
+  <p>Upload one speaker's turn: a justice's question on its own, without counsel's answer, in any audio or video format. Hume answers the same five listening questions the review queue uses, each as the share of listeners who would give each answer. The side a question discusses comes from the transcript, so it is not asked here. A recording over 5 minutes is split at pauses, or after 5 minutes where no pause is near, and each part is answered on its own; a silent part is not sent.</p>
+</section>
+<div class="ask-grid">
+  <form method="post" action="/ask#result" enctype="multipart/form-data" class="card ask-form">
+    <label class="file">Recording <input type="file" name="audio" accept="audio/*,video/*" required></label>
+    <p class="small quiet file-note">Any audio or video file, up to 24 MB and 10 minutes.</p>
+    <button class="button primary" type="submit">{% if live %}Ask Hume{% elif samples_saved %}Get saved answers{% else %}Upload{% endif %}</button>
+    <p class="small quiet ask-wait" hidden>Working on the recording. A long file can take over a minute; keep this page open.</p>
+    <p class="small quiet ask-status">{% if live %}Live listening works until {{ expires.strftime('%B %-d, %Y, %-I:%M %p') }} ET, when the evaluation key expires.{% elif expired %}Live listening has ended: the evaluation key expired {{ expires.strftime('%B %-d, %Y, %-I:%M %p') }} ET.{% if samples_saved %} Recordings from the evaluation still return their saved answers, and every other page works from saved results.{% endif %}{% else %}Live listening is off on this copy{% if samples_saved %}; recordings from the evaluation still return their saved answers{% endif %}.{% endif %}</p>
+    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  </form>
+  <section class="card ask-samples">
+    <h2>No recording to hand?</h2>
+    <p class="small">Download one of these justice turns from the evaluation, exactly as Hume heard it, and upload it{% if samples_saved %}; it returns the answers saved when it was scored, also after the key expires{% endif %}.</p>
+    <ul class="sample-list">{% for s in samples %}<li><a href="/samples/{{ s.clip }}.wav" download>{{ s.justice | who }} questions counsel for the {{ s.side }}</a> <span class="small">At <span class="mono">{{ s.start | clock }}</span></span></li>{% endfor %}</ul>
+    {% if samples %}<p class="small quiet">From Salazar v. Paramount Global, argued October 14, 2026.</p>{% endif %}
+  </section>
+</div>
+<section class="card ask-spec">
+  <h2>What Hume is asked</h2>
+  <p class="small">{{ context }}</p>
+  <ol class="spec-list">{% for q, s in questions.items() %}<li><b>{{ s.instructions }}</b> <span class="quiet">{{ court.option_labels(q, s).values() | join(' · ') }}</span></li>{% endfor %}</ol>
+  <p class="small quiet spec-why">Skepticism drives the review rule. How much can be understood is one of the checks an exchange must pass to count. Impatient, open and forceful help a reviewer read the rank; the rule does not use them.</p>
+</section>
+<section class="ask-limits small">
+  <p>Live listening takes up to {{ per_hour }} uploads an hour from one network address, one at a time, inside a daily budget shared by all reviewers.</p>
+  <p>Uploads are deleted after processing and never published, so upload only recordings you may share. The key stays on the server.</p>
+</section>
+{% if result %}
+<section class="card ask-result" id="result">
+  <h2>{{ filename }}{% if saved %} <span class="chip">{{ "saved answer from the evaluation" if saved == "evaluation" else "saved answer" }}</span>{% endif %}</h2>
+  {% set split = result.parts | length > 1 %}
+  {% if split %}<p class="small">{{ result.seconds | clock }} long, so it was split into {{ result.parts | length }} parts, at pauses where possible, each answered on its own.</p>{% endif %}
+  {% for part in result.parts %}
+  {% if split %}<h3 class="part-head">Part {{ loop.index }}, {{ part.start_s | clock }} to {{ part.end_s | clock }}</h3>{% endif %}
+  {% if part.silent %}<p class="small quiet">Silent, so it was not sent.</p>{% else %}
+  <p class="small quiet">{% if part.input_tokens %}{{ "{:,}".format(part.input_tokens) }} input tokens{% endif %}{% if part.latency_ms %} · {{ part.latency_ms }} ms{% endif %}{% if part.run_id %} · run {{ part.run_id[:8] }}{% endif %}</p>
+  {% for q, s in questions.items() %}{% set a = (part.answers or {}).get(q) or {} %}{% set opts = court.option_labels(q, s) %}
+  <div class="dist">
+    <h3>{{ s.instructions }}</h3>
+    {% if a.noul is number %}{% for word, p in [("Yes", a.noul), ("No", 1 - a.noul)] %}
+    <div class="bar"><span class="bar-label">{{ word }}</span><span class="bar-track"><i style="width: {{ (p * 100) | round(1) }}%"></i></span><span class="bar-n">{{ p | pct }}</span></div>
+    {% endfor %}{% elif a.probabilities is mapping and opts | reject("in", a.probabilities) | list | length == 0 %}{% for value, word in opts.items() %}{% set p = a.probabilities[value] %}
+    <div class="bar"><span class="bar-label">{{ word }}</span><span class="bar-track"><i style="width: {{ (p * 100) | round(1) }}%"></i></span><span class="bar-n">{{ p | pct }}</span></div>
+    {% endfor %}{% else %}<p class="small quiet">Answer unavailable.</p>{% endif %}
+  </div>
+  {% endfor %}{% endif %}
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

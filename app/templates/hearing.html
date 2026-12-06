@@ -1,0 +1,57 @@
+{% extends "frame.html" %}
+{% block title %}{{ h.name }} · After Argument{% endblock %}
+{% macro action(cat) %}<span class="action action-{{ cat | replace(' ', '-') }}">{{ {'priority': 'Reopen review', 'listen': 'Listen before deciding', 'none': 'Keep monitoring', 'insufficient': 'Not enough evidence', 'pitch ranking': 'Pitch ranking'}[cat] }}</span>{% endmacro %}
+{% macro chip(x) %}<button class="ex-chip play" type="button" data-src="/clips/{{ x.clip }}.mp3" data-start="0" data-end="{{ x.seconds }}" title="{{ x.start | clock }}, {{ x.seconds | round | int }} s: {{ x.justice_text[:140] }}"><span class="mono">{{ x.start | clock }}</span>{% set s = x.pitch if by == 'pitch' else x.sk[by] %}{% if s is not none %}<b>{% if by == 'pitch' %}{{ '%+.1f' | format(s) }}{% else %}{{ s | pct }}{% endif %}</b>{% endif %}</button>{% endmacro %}
+{% macro gapbar(g, labels=true) %}<span class="gapbar{{ '' if labels else ' is-small' }}" aria-hidden="true"><i style="left: 50%"></i><i class="t" style="left: 62.5%"></i><i class="t" style="left: 75%"></i>{% if g is not none %}<b style="left: clamp(5px, {{ ([[(g + 0.2) / 0.4, 0] | max, 1] | min * 100) | round(1) }}%, calc(100% - 5px))"></b>{% endif %}{% if labels %}<s style="left: 50%">0</s><s style="left: 62.5%">5 listen</s><s style="left: 75%">10 reopen</s>{% endif %}</span>{% endmacro %}
+{% block body %}
+<section class="case-head">
+  <div>
+    <p class="small quiet"><a href="/">Review queue</a> · No. <span class="mono">{{ docket }}</span> · argued {{ h.argued | date }} · {{ 'not yet decided' if h.status == 'pending' else 'decided' }}</p>
+    <h1>{{ h.name }}</h1>
+    {% if h.qp_question %}<p class="cb-q">{{ h.qp_question | sentence }} <span class="quiet small">(the petitioner's framing)</span></p>{% endif %}
+    <div class="judged-by"><span>Skepticism judged by</span><nav class="method-switch" aria-label="Skepticism judged by">{% for key, label in methods.items() %}<a href="?by={{ key }}" {% if by == key %}aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav></div>
+  </div>
+  <div class="card verdict">
+    <p class="small quiet">For a fund on the petitioner's side</p>
+    <p>{% if ran %}{{ action(result.category) }}{% else %}<span class="action action-insufficient">Answers not loaded</span>{% endif %}{% if changed and by == 'hume' %}<i class="accent-mark" title="Listening changed the action compared with the transcript reader, words and timing"></i>{% endif %}</p>
+    {% if ran %}<p class="mono big">{% if result.gap is not none %}{{ result.gap | gapfmt(by) }}{% else %}–{% endif %}</p>
+    {% if by != 'pitch' %}{{ gapbar(result.gap) }}{% endif %}{% endif %}
+    {% set names = bench | selectattr('eligible') | map(attribute='justice') | map('who') | list %}{% set over = (names[:-1] | join(', ') ~ ' and ' ~ names[-1]) if names | length > 1 else (names | first or '') %}
+    <p class="small">{% if not ran %}The saved answers are not loaded on this copy, so there is no number.{% elif result.gap is not none and by == 'pitch' %}The justices' voices ran {{ '%.2f' | format(result.gap | abs) }} standard deviations {{ 'higher' if result.gap > 0 else 'lower' }} toward the petitioner's side than toward the respondent's, against each justice's usual pitch, averaged over {{ over }}.{% elif result.gap is not none %}{{ {'hume': 'Hume heard', 'words_and_timing': 'The transcript reader, from the words and timing, estimates', 'words_only': 'The transcript reader, from the words alone, estimates'}[by] }} {{ '%.1f' | format((result.gap * 100) | abs) }} points {{ 'more' if result.gap > 0 else 'less' }} doubt toward the petitioner's side than toward the respondent's, averaged over {{ over }}. A point is one percentage point of listeners who would hear the justice as skeptical.{% elif result.pool %}{{ result.valid }} of {{ result.pool }} exchanges passed the checks, but {{ ('only ' ~ result.eligible) if result.eligible else 'no' }} justice{{ '' if result.eligible == 1 else 's' }} put 3 clear exchanges to each side. The rule needs 2 justices, so it gives no number.{% else %}No exchanges were scored for this hearing, so there is no number.{% endif %}</p>
+    <p class="small">{% if ran %}{{ {'priority': 'Reopen review: 10 points or more, so the fund reopens its investment review before the ruling.', 'listen': 'Listen before deciding: 5 points or more but under 10, so an analyst listens to the exchanges below before deciding whether to reopen the review.', 'none': 'Keep monitoring: under 5 points, so nothing changes for now.', 'insufficient': 'The rule makes no recommendation here, and the fund follows its ordinary research.', 'pitch ranking': 'Pitch only ranks the cases; it sets no action.'}[result.category] }} {% endif %}Not a prediction of the ruling.</p>
+    {% if by == 'hume' and ran %}<p class="small">For comparison, the {{ methods['words_and_timing'] | lower }}{% if words.gap is not none %}, gives {{ words.gap | pts }}{% endif %}: {{ action(words.category) }}</p>{% endif %}
+    {% if coverage and by == 'hume' %}<p class="small quiet">The checks dropped {{ coverage.dropped }} of the transcript reader's {{ coverage.of }} exchanges{% if coverage.by_clarity %}, {{ coverage.by_clarity }} by the clarity check: a transcript reader cannot judge how clearly the justice can be heard{% endif %}.</p>{% endif %}
+  </div>
+{% if h.lanes %}
+<section class="lanes-wrap" aria-label="Who spoke when in the {{ (h.length_s / 60) | round | int }}-minute argument">
+  <div class="lane-row"><span class="lane-name">{{ 'Scored exchanges' if ran else 'Exchanges' }}</span><div class="lane-track lane-dots">{% for x in rows.values() %}<button class="lane-dot play" type="button" style="left: {{ (x.start / h.length_s * 100) | round(2) }}%" data-src="/clips/{{ x.clip }}.mp3" data-start="0" data-end="{{ x.seconds }}" title="{{ x.justice | who }} at {{ x.start | clock }}" aria-label="Play {{ x.justice | who }} at {{ x.start | clock }}"></button>{% endfor %}</div></div>
+  {% for lane, name in [('bench', 'Justices'), ('petitioner', "Petitioner's counsel"), ('respondent', "Respondent's counsel"), ('amicus', 'United States')] %}{% set segs = h.lanes | selectattr(2, 'in', [lane, 'rebuttal'] if lane == 'petitioner' else [lane]) | list %}{% if segs %}
+  <div class="lane-row"><span class="lane-name">{{ name }}</span><svg class="lane-track lane-{{ lane }}" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true">{% for s in segs %}<rect x="{{ (s[0] / h.length_s * 1000) | round(2) }}" y="0" width="{{ [((s[1] - s[0]) / h.length_s * 1000), 0.6] | max | round(2) }}" height="10"></rect>{% endfor %}</svg></div>
+  {% endif %}{% endfor %}
+  <div class="lane-row"><span></span><div class="lane-axis small mono"><span>0:00</span><span>{{ h.length_s | clock }}</span></div></div>
+</section>
+{% endif %}
+</section>
+<section class="bench" aria-labelledby="bench-title">
+  <h2 class="block-title" id="bench-title">Justices and their exchanges to each side</h2>
+  {% if not ran %}<p class="small quiet">The saved answers are not loaded on this copy, so no exchange is scored.{% if h.lanes and rows %} Each mark on the timeline above still plays its exchange.{% endif %}</p>
+  {% else %}<p class="bench-how">Click a time to hear that exchange. Beside each time is {% if by == 'pitch' %}the justice's pitch, in standard deviations from their own usual pitch{% else %}the share of listeners who would hear the justice as skeptical{% endif %}{% if by == 'hume' %}; Hume hears only the justice's part of each exchange{% elif by == 'words_and_timing' %}, as the transcript reader estimates it from the whole exchange's words and timing{% elif by == 'words_only' %}, as the transcript reader estimates it from the whole exchange's words{% endif %}. Exchanges count toward the side whose position is discussed.</p>
+  <p class="small quiet bench-why">Every justice with at least three clear exchanges to each side is scored, using their first three to each side in time order.{% if others_spoke %} {{ others_spoke }} other {{ 'justice' if others_spoke == 1 else 'justices' }} spoke without three clear exchanges to each side and {{ 'is' if others_spoke == 1 else 'are' }} not scored.{% endif %}</p>
+  <div class="bench-row bench-head small"><span>Justice</span><span>Exchanges to the petitioner's side</span><span>Exchanges to the respondent's side</span><span class="bench-gap"><span class="gap-n">Gap</span>{% if by != 'pitch' %}<span class="gapscale" aria-hidden="true"><s style="left: 50%">0</s><s style="left: 62.5%">5</s><s style="left: 75%">10</s></span>{% endif %}</span></div>
+  {% for j in bench %}
+  <div class="bench-row {{ '' if j.eligible else 'is-thin' }}">
+    <span class="bench-who">{{ j.justice | who }}</span>
+    <span class="bench-side" data-side="To the petitioner's side">{% for x in j.pet %}{{ chip(x) }}{% endfor %}</span>
+    <span class="bench-side" data-side="To the respondent's side">{% for x in j.res %}{{ chip(x) }}{% endfor %}</span>
+    <span class="bench-gap">{% if j.eligible %}<span class="mono gap-n">{{ j.gap | pts if by != 'pitch' else ('%+.2f SD' | format(j.gap)) }}</span>{% if by != 'pitch' %}{{ gapbar(j.gap, false) }}{% endif %}{% else %}<small>{{ j.reason }}</small>{% endif %}</span>
+  </div>
+  {% else %}<p class="small quiet">No exchanges were scored for this hearing: no justice put 3 clear exchanges to each side.</p>
+  {% endfor %}{% endif %}
+</section>
+{% if ran %}<section>
+  <h2 class="block-title">This case, judged four ways</h2>
+  <div class="table-wrap"><table class="grid stack"><thead><tr><th>Judged by</th><th>Action</th><th class="n">Gap toward the petitioner</th><th class="n">Justices with enough exchanges</th><th class="n">Exchanges that passed the checks</th></tr></thead><tbody>
+  {% for a, label in methods.items() %}{% set r = others[a] %}<tr><td>{{ label }}</td><td data-label="Action">{{ action(r.category) }}</td><td class="n mono" data-label="Gap toward the petitioner">{% if r.gap is not none %}{% if a == 'pitch' %}{{ '%+.2f SD' | format(r.gap) }}{% else %}{{ r.gap | pts }}{% endif %}{% else %}–{% endif %}</td><td class="n" data-label="Justices with enough exchanges">{{ r.eligible }}</td><td class="n" data-label="Exchanges that passed the checks">{{ r.valid }} of {{ r.pool }}</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>{% endif %}
+{% endblock %}

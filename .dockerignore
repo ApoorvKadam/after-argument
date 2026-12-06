@@ -1,0 +1,15 @@
+.*
+__pycache__
+data/court/labels
+data/court/results
+data/court/cache/ledger.jsonl
+data/court/cache/llm
+data/court/cache/upload
+
+# saved model answers: kept out of the public repository, supplied as the host's secret files (/etc/secrets)
+data/court/answers/*
+!data/court/answers/pitch.json
+!data/court/answers/hume.spec.json
+data/court/cache/hume/
+# the host copies secret files into the root of the build context; keep them out of the image
+/*.json

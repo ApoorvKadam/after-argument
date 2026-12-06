@@ -1,0 +1,85 @@
+{% extends "frame.html" %}
+{% block title %}Agreement · After Argument{% endblock %}
+{% macro cut(b) %}{{ b.low }}{% if b.high != b.low %} to {{ b.high }}{% endif %} of {{ b.k }}{% endmacro %}
+{% block body %}
+<section class="lead">
+  <h1>Evaluation results</h1>
+  {% if report.clips %}<p>I labeled {{ report.five }} exchanges: the five listening questions on the justice's turn alone, the same audio Hume hears, and the side on the whole exchange.{% if report.side_only %} {{ report.side_only }} more are labeled for the side alone and count only for it.{% endif %}</p>
+  {% set dq = report.per_question.get('delivery') %}{% if dq and dq['hume'] and dq['words_and_timing'] %}{% set bq = report.baseline['delivery'] %}{% set ff = report.false_flags %}
+  <p class="ag-lead">On skepticism, the question the review rule runs on, Hume matched the labels on {{ dq['hume'][0] }} of {{ dq['hume'][1] }} exchanges. {% if report.readers_run > 1 %}{{ {6: 'Six'}.get(report.readers_run, report.readers_run) }} transcript readers answered the same five questions, so the comparison does not depend on a single model. {% endif %}{% if report.best_reader and report.best_reader > dq['words_and_timing'][0] %}The best of the {{ {6: 'six'}.get(report.readers_run, report.readers_run) }} transcript readers matched {{ report.best_reader }}, and the app's reader{% else %}The app's transcript reader{% endif %} matched {{ dq['words_and_timing'][0] }}, {{ 'the same as' if dq['words_and_timing'][0] == bq.n else ('more than' if dq['words_and_timing'][0] > bq.n else 'fewer than') }} answering "{{ bq.answer }}" every time{% if dq['words_and_timing'][0] != bq.n %} ({{ bq.n }}){% endif %}.{% set fd = report.found %}{% if fd.of %} {% if fd.hume == fd.words_and_timing %}Hume and the app's reader each found {{ fd.hume }}{% else %}Hume found {{ fd.hume }} and the app's reader found {{ fd.words_and_timing }}{% endif %} of the {{ fd.of }} exchanges labeled skeptical.{% endif %} Of the {{ ff.of }} labeled not skeptical, Hume called {{ ff.hume or 'none' }} skeptical and the app's reader called {{ ff.words_and_timing or 'none' }}.</p>{% endif %}
+  <p class="small quiet">None of the {{ report.five }} labeled exchanges was chosen using Hume's answers or my labels.</p>
+  {% else %}<p>I label exchanges, and each system is compared with my labels, exchange by exchange.</p>{% endif %}
+</section>
+{% if not report.clips %}
+<section class="card empty-state">
+  <h2>The evaluation data is not loaded on this copy</h2>
+  <p>Each system is compared with my labels. The labels and the saved model answers are kept out of the public repository, so this copy shows no counts. The deployed app loads both.</p>
+</section>
+<section class="ag-plan">
+  <h2 class="block-title">What is compared</h2>
+  <div class="table-wrap"><table class="grid stack plan">
+    <thead><tr><th>Judged by</th><th>What it uses</th></tr></thead>
+    <tbody>
+      <tr><td>{{ methods['hume'] }}</td><td>Hume hears the justice's turn alone and answers the same five listening questions. The side comes from the words-and-timing reader. Hume and the app's reader, with or without the timing, use the same review rule, each with its own clarity answers.</td></tr>
+      <tr><td>{{ methods['words_and_timing'] }}</td><td>A language model reads the Court's transcript of the whole exchange, with its pauses and turn timing, and answers the five listening questions. In a prompt of its own, it says which side's position the justice's question discusses.</td></tr>
+      <tr><td>Five more transcript readers</td><td>{{ (report.readers.values() | list)[1:] | join(', ') }} get the same words and timing as the app's reader and answer the same five listening questions on the labeled exchanges, so the comparison does not rest on one model. The side comes from the app's reader.</td></tr>
+      <tr><td>{{ methods['words_only'] }}</td><td>The same language model reads the transcript words of the whole exchange, without the timing, and answers the five listening questions. The side comes from the words-and-timing reader.</td></tr>
+      <tr><td>{{ methods['pitch'] }}</td><td>Each justice's pitch against their own usual pitch; no model. The side comes from the reader.</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="block-title">What the labeler answers</h2>
+  <p class="ag-text">The five listening questions, on the justice's turn alone, the same audio Hume hears, and the side on the whole exchange. A mark for any exchange too hard to hear leaves it out of every count. The labeling page shows the case's question presented and the audio, never the fund's side, the money, a transcript or any system's answer.</p>
+  <h2 class="block-title">How it is scored</h2>
+  <ul class="ag-scores">
+    <li><b>Exchanges.</b> Hume and the transcript readers rank the labeled exchanges by their estimated skeptical shares. Measured pitch ranks them by pitch relative to each justice's usual pitch. Each one's highest-ranked third is checked against the labels. The count shows how many of those exchanges are labeled skeptical, beside the count expected from random selection.</li>
+    <li><b>Each question.</b> How many of each one's top answers match the labels, beside always giving the most common label, on every labeled exchange.</li>
+  </ul>
+</section>
+{% else %}
+{% set s = report.all %}{% set readers = report.readers %}
+{# The two tables share one set of columns: the first for the row's name, then Hume, the six readers, the app's reader from the words alone, and two for the comparisons with no model. #}
+{% macro sysname(a) %}{% if a == 'words_only' %}{{ readers['words_and_timing'] }}, words only{% elif a in readers %}{{ readers[a] }}, words and timing{% else %}{{ methods[a] }}{% endif %}{% endmacro %}
+{% macro systems_head(first) %}<thead>
+      <tr><th rowspan="2" scope="col">{{ first }}</th><th rowspan="2" scope="col">{{ methods['hume'] }}</th><th colspan="{{ readers | length }}" scope="colgroup" class="group">Transcript readers, words and timing</th><th rowspan="2" scope="col">{{ readers['words_and_timing'] }}, words only</th>{{ caller() }}</tr>
+      <tr>{% for r, name in readers.items() %}<th scope="col">{{ name }}{% if loop.first %}, the app's reader{% endif %}</th>{% endfor %}</tr>
+    </thead>{% endmacro %}
+<section class="ag-block">
+  <h2 class="block-title">Skeptical exchanges found at the same listening budget</h2>
+  {% if not s.n %}<p>No exchange is labeled with all five listening questions yet, so nothing is ranked.</p>{% else %}
+  <div class="table-wrap"><table class="grid stack systems">
+    {% call systems_head('') %}<th rowspan="2" scope="col" class="base">{{ methods['pitch'] }}</th><th rowspan="2" scope="col">Expected by chance</th>{% endcall %}
+    <tbody><tr><td>Labeled skeptical in each system's top {{ s.k }} of {{ s.n }}</td>{% for a in ['hume'] + (readers | list) + ['words_only', 'pitch'] %}<td class="n{{ ' base' if a == 'pitch' }}{{ '' if s.methods[a] else ' none' }}" data-label="{{ sysname(a) }}">{% if a not in report.methods_run %}not run{% elif s.methods[a] %}{{ cut(s.methods[a]) }}{% else %}not available{% endif %}</td>{% endfor %}<td class="n" data-label="Expected by chance">{{ s.chance }} of {{ s.k }}</td></tr></tbody>
+  </table></div>
+  <p class="small quiet">The labels mark {{ s.skeptical }} of {{ s.n }} skeptical. Each system ranks the {{ s.n }} exchanges and its top {{ s.k }} are checked against the labels: Hume and the readers rank by the share of listeners who would hear skepticism, measured pitch by how far the voice runs above the justice's usual pitch.{% if s.ranged %} Where shares tie at the cut-off, the count is a range: the fewest and the most exchanges labeled skeptical that could be in the top {{ s.k }}.{% endif %}</p>
+  <p class="small quiet">The main comparison is Hume against the app's reader, {{ readers['words_and_timing'] }} given the words and timing. Both take the side from that reader and use the same rule, and they answer the five listening questions from different inputs: the reader from the whole exchange's words and timing, Hume from hearing the justice's turn alone. This test measures how well each one finds skeptical delivery in single exchanges. The review queue shows how those judgments would be used; whether they improve a fund's review decisions has not been tested with a portfolio manager.</p>
+  {% endif %}
+</section>
+<section class="ag-block">
+  <h2 class="block-title">Answers that match the labels</h2>
+  <div class="table-wrap"><table class="grid stack systems">
+    {% call systems_head('Question') %}<th rowspan="2" colspan="2" scope="col" class="base">Always the most common label</th>{% endcall %}
+    <tbody>{% for q, spec in questions.items() if q in report.per_question %}{% set b = report.baseline[q] %}<tr><td>{{ spec.instructions }}</td>{% for col in ['hume'] + (readers | list) + ['words_only'] %}{% set c = report.per_question[q][col] %}<td class="n{{ '' if c else ' none' }}" data-label="{{ sysname(col) }}">{% if c %}{{ c[0] }} of {{ c[1] }}{% elif col != 'words_and_timing' and q == 'position' %}not asked{% else %}not run{% endif %}</td>{% endfor %}<td class="n base" colspan="2" data-label="Always the most common label">{{ b.n }} of {{ b.of }} ("{{ b.answer }}")</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="small quiet">Each count is the number of exchanges on which that system's most likely answer matches my label. The readers got the same five questions in the same words. Only the app's reader is asked the side, in a prompt of its own, and every system takes the side from it.{% if report.excluded_cant_hear %} {{ report.excluded_cant_hear }} exchanges marked too hard to hear are left out of every count.{% endif %}{% if report.none_beat_common %} On the {{ {4: 'four'}.get(report.rest, report.rest) }} questions other than skepticism, no system matched more labels than always giving the most common answer.{% endif %}</p>
+</section>
+{% if report.by_case %}
+<section class="ag-block">
+  <h2 class="block-title">Skepticism, case by case</h2>
+  <div class="table-wrap"><table class="grid stack cases">
+    <thead><tr><th scope="col">Case</th><th scope="col">Labeled exchanges</th><th scope="col">Labeled skeptical</th><th scope="col">Hume found</th><th scope="col">Hume wrongly called skeptical</th><th scope="col">The app's reader found</th><th scope="col">The app's reader wrongly called skeptical</th></tr></thead>
+    <tbody>{% for r in report.by_case %}<tr><td>{{ r.case }}</td><td class="n" data-label="Labeled exchanges">{{ r.n }}</td><td class="n" data-label="Labeled skeptical">{{ r.skeptical }}</td>{% for col, who in [('hume', 'Hume'), ('words_and_timing', "The app's reader")] %}{% set s = r[col] %}<td class="n{{ '' if s else ' none' }}" data-label="{{ who }} found">{% if s %}{{ s[0] }} of {{ r.skeptical }}{% else %}not run{% endif %}</td><td class="n{{ '' if s else ' none' }}" data-label="{{ who }} wrongly called skeptical">{% if s %}{{ s[1] }}{% else %}not run{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="small quiet">Found means the system's most likely answer was skeptical and my label agreed. Wrongly called skeptical means its most likely answer was skeptical and my label was not. These counts are about single exchanges; they do not show which action on the review queue is right.</p>
+</section>
+{% endif %}
+{% endif %}
+{% set dis = report.disagreements %}{% if report.clips and dis %}
+<section class="ag-block">
+  <h2 class="block-title">Where Hume's skeptical answer differs from my label</h2>
+  <div class="table-wrap"><table class="grid stack disagree">
+    <thead><tr><th scope="col">Justice and case</th><th scope="col">Side discussed</th><th scope="col">My label</th><th scope="col">Hume's answer</th><th scope="col">Listeners who would hear skepticism</th><th scope="col">Hear the justice's turn</th></tr></thead>
+    <tbody>{% for d in dis %}<tr><td><b>{{ d.c.justice | who }}</b> <small>{{ d.case }} <span>· <span class="mono">{{ d.c.start | clock }}</span></span></small></td><td data-label="Side discussed">{% if d.side == 'neither' %}Neither side's{% elif d.side %}The {{ d.side }}'s{% else %}Not answered{% endif %}</td><td data-label="My label">{{ 'Skeptical' if d.label == 'yes' else 'Not skeptical' }}</td><td data-label="Hume's answer">{{ 'Skeptical' if d.said == 'yes' else 'Not skeptical' }}</td><td class="n" data-label="Listeners who would hear skepticism">{% if d.share is not none %}{{ (d.share * 100) | round | int }}%{% endif %}</td><td data-label="Hear the justice's turn"><button class="play" type="button" data-src="/clips/{{ d.clip }}.mp3" data-start="{{ d.turn[0] if d.turn else 0 }}" data-end="{{ d.turn[1] if d.turn else d.c.seconds }}">Play</button></td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+{% endblock %}

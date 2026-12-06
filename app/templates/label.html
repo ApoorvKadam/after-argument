@@ -1,0 +1,117 @@
+{% extends "frame.html" %}
+{% block title %}Label {{ n }} of {{ total }} · After Argument{% endblock %}
+{% block head_end %}<span>{{ done_count }} of {{ total }} saved</span>{% endblock %}
+{% block body %}
+{% macro player(src, seconds, wave, what) %}
+  <div class="player-wrap">
+    <div class="player" data-start="0" data-end="{{ seconds }}">
+      <audio preload="auto" data-start="0" data-end="{{ seconds }}" src="{{ src }}"></audio>
+      <button class="player-toggle" type="button" aria-label="Play {{ what }}">
+        <svg class="i-play" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        <svg class="i-pause" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+      </button>
+      <div class="wave">
+        <svg viewBox="0 0 {{ wave | length * 4 }} 40" preserveAspectRatio="none" aria-hidden="true">{% for hgt in wave %}{% set px = [2, hgt * 38] | max %}<rect x="{{ loop.index0 * 4 }}" y="{{ ((40 - px) / 2) | round(2) }}" width="2.6" height="{{ px | round(2) }}" rx="1"></rect>{% endfor %}</svg>
+        <input class="player-seek" type="range" min="0" max="{{ seconds }}" step="0.1" value="0" aria-label="Position in {{ what }}">
+      </div>
+      <span class="player-clock"><b class="player-now">0:00</b> / {{ seconds | clock }}</span>
+    </div>
+    <div class="player-skip">
+      <button type="button" data-skip="-5">Back 5 seconds</button>
+      <button type="button" data-skip="restart">From the start</button>
+    </div>
+  </div>
+{% endmacro %}
+<div class="label-title{% if not first %} is-short{% endif %}">
+  {% if first and u.kind == 'new' %}<h1>Listen to the justice, then answer what you heard</h1>
+  <p>The first five questions are about the justice's voice alone; the side question under them uses the whole exchange. No model's answer is shown on these pages.</p>
+  {% elif first %}<h1>Listen, then answer what you heard</h1>
+  <p>Each recording is one exchange from a Supreme Court argument: a justice asks a question and a lawyer answers. Answer from the sound alone; no model's answer is shown until you finish. The first {{ parts | selectattr('kind', 'equalto', 'practice') | list | length }} are practice and are never scored.</p>
+  {% else %}<p>Answer from the sound alone; no model's answer is shown until you finish.</p>{% endif %}
+  <div class="where">
+    {% if n > 1 %}<a href="/label/{{ n - 1 }}">Previous exchange</a>{% endif %}
+    <a href="/label/done">All exchanges and finishing</a>
+  </div>
+</div>
+<nav class="pbar" aria-label="Your exchanges, {{ done_count }} of {{ total }} saved">
+  {% for kind, name in [("practice", "Practice"), ("eval", "Cases"), ("new", "Exchanges")] %}
+  {% set group = parts | selectattr("kind", "equalto", kind) | list %}{% if group %}
+  <div class="pbar-group" style="flex: {{ group | length }}">
+    <span class="pbar-name">{{ name }}</span>
+    <div class="pbar-steps">{% for p in group %}<a href="/label/{{ p.n }}" class="{{ 'is-here' if p.n == n else ('is-done' if p.done else '') }}" aria-label="Exchange {{ p.n }}{{ ', saved' if p.done else '' }}"{% if p.n == n %} aria-current="step"{% endif %}></a>{% endfor %}</div>
+  </div>
+  {% endif %}{% endfor %}
+</nav>
+{% if first_of_position %}
+<section class="case-brief">
+  <div><h2>Case {{ u.position_n }} of 3: {{ h.name }}</h2>
+  <p class="small quiet"><span class="mono">No. {{ c.docket }}</span>{% if h.qp_below %} · decision below {{ h.qp_below }}{% endif %}{% if h.qp_granted %} · review granted {{ h.qp_granted | date }}{% endif %}</p></div>
+  <p class="cb-q">{{ h.qp_question }}</p>
+  <details class="cb-more"><summary>Read the full question presented</summary><p>{{ h.qp }}</p></details>
+  <p class="small quiet">The question presented is written by the petitioner's lawyers, so it is that side's framing.</p>
+</section>
+{% endif %}
+<form method="post" class="label-form label-grid">
+  <aside class="part" aria-label="The audio to label">
+    <div class="part-head"><b>{% if u.kind == 'practice' %}Practice {{ n }}{% elif u.kind == 'new' %}Exchange {{ n }} of {{ total }}{% else %}Case {{ u.position_n }}, set {{ u.set_n }}, exchange {{ u.in_set }} of 6{% endif %}</b><span>{{ (turn.seconds if turn else c.seconds) | round | int }} seconds</span></div>
+    <p class="part-who">{{ c.justice | who }} questions counsel for the {{ c.side }}</p>
+    {% if turn %}<p class="part-who">The justice alone, for the first five questions</p>
+    {{ player(turn.src, turn.seconds, turn.wave, "the justice's turn") }}
+    {% else %}{{ player('/clips/' ~ c.clip ~ '.mp3', c.seconds, wave, "this exchange") }}{% endif %}
+    <p class="wave-note">The shape fills in as you listen.</p>
+    <p class="part-note">There is no transcript here on purpose.</p>
+  </aside>
+  <div>
+    <section class="card questions" aria-label="Questions">
+    {% for q, spec in questions.items() %}
+      <fieldset class="q">
+        <legend>{{ spec.instructions }}</legend>
+        <p class="q-hint">{% for hint in court.option_hints(q, spec) %}<span>{{ hint }}</span>{% endfor %}</p>
+        <div class="seg{% if spec.type == 'score' %} seg-scale{% endif %}">
+          {% for value, word in court.option_labels(q, spec).items() %}
+          <label><input type="radio" name="{{ q }}" value="{{ value }}" required {% if saved and saved[q] == value %}checked{% endif %}><span>{{ word }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+    {% endfor %}
+      {% if side_q %}
+      <div class="side-q">
+        <p class="part-who">The whole exchange: the justice's question and counsel's answer</p>
+        {{ player('/clips/' ~ c.clip ~ '.mp3', c.seconds, wave, "the whole exchange") }}
+        <fieldset class="q">
+          <legend>{{ side_q.instructions }}</legend>
+          <p class="q-hint">{% for hint in court.option_hints('position', side_q) %}<span>{{ hint }}</span>{% endfor %}</p>
+          <div class="seg">
+            {% for value, word in court.option_labels('position', side_q).items() %}
+            <label><input type="radio" name="position" value="{{ value }}" required {% if saved and saved['position'] == value %}checked{% endif %}><span>{{ word }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+      </div>
+      {% endif %}
+      <label class="cant-hear"><input type="checkbox" name="cant_hear" value="yes" {% if saved and saved.cant_hear == 'yes' %}checked{% endif %}>I cannot hear the justice well enough to judge this exchange (answer anyway; it will not be counted)</label>
+      <label class="note-field">Anything worth noting about this exchange (optional)
+        <textarea name="note" rows="2">{{ saved.note if saved else '' }}</textarea>
+      </label>
+    </section>
+    {% if u.last_of_set %}
+    <section class="card decide" aria-label="Your judgment on this justice">
+      <h2 id="set-q">Across these six exchanges, did {{ c.justice | who }} sound more doubtful toward the petitioner's side, the respondent's side, or about the same?</h2>
+      <div class="seg" role="radiogroup" aria-labelledby="set-q">{% for k, label in choices.items() %}<label><input type="radio" name="set_choice" value="{{ k }}" required {% if set_saved and set_saved.choice == k %}checked{% endif %}><span>{{ label }}</span></label>{% endfor %}</div>
+      <label class="note-field">Why (optional)<textarea name="set_note" rows="2">{{ set_saved.note if set_saved else '' }}</textarea></label>
+    </section>
+    {% endif %}
+    {% if u.last_of_position %}
+    <section class="card decide" aria-label="Your judgment on this case">
+      <h2 id="case-q">Across both justices you heard in {{ h.name }}, did the bench sound more doubtful toward the petitioner's side, the respondent's side, or about the same?</h2>
+      <div class="seg" role="radiogroup" aria-labelledby="case-q">{% for k, label in choices.items() %}<label><input type="radio" name="position_choice" value="{{ k }}" required {% if pos_saved and pos_saved.choice == k %}checked{% endif %}><span>{{ label }}</span></label>{% endfor %}</div>
+      <label class="note-field">Why (optional)<textarea name="position_note" rows="2">{{ pos_saved.note if pos_saved else '' }}</textarea></label>
+    </section>
+    {% endif %}
+    <div class="actions">
+      <p class="form-error" role="alert" hidden>Some questions are still open; they are marked in red.</p>
+      <button class="button primary" type="submit">Save and continue</button>
+    </div>
+  </div>
+</form>
+{% endblock %}

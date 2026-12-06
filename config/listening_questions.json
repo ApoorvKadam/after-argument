@@ -1,0 +1,60 @@
+{
+ "context": "One turn by a justice of the United States Supreme Court, questioning an attorney during oral argument. The clip holds only the justice's voice. Judge the justice's delivery separately for each question: skepticism, impatience, forcefulness and open delivery are distinct and can coexist. A question is not skeptical merely because it is forceful. Do not infer a final vote, personal motives, political beliefs or the eventual ruling.",
+ "questions": {
+  "delivery": {
+   "type": "noul",
+   "instructions": "Does the justice sound skeptical of the position being discussed?",
+   "criteria": {
+    "true": "The justice sounds doubtful of the position or presses against it.",
+    "false": "The justice sounds neutral, exploratory or supportive; a forceful question can still be exploratory."
+   }
+  },
+  "impatient": {
+   "type": "noul",
+   "instructions": "Does the justice sound impatient?",
+   "criteria": {
+    "true": "Impatience is audible in the justice's voice.",
+    "false": "The justice sounds patient; a difficult or pointed question alone is not impatience."
+   }
+  },
+  "open": {
+   "type": "noul",
+   "instructions": "Does the justice's delivery sound open and exploratory?",
+   "criteria": {
+    "true": "Audible openness or inquiry.",
+    "false": "No audible openness, including neutral or routine delivery."
+   }
+  },
+  "forceful": {
+   "type": "score",
+   "instructions": "How forcefully does the justice speak?",
+   "criteria": [
+    "Gently",
+    "Moderately",
+    "Forcefully"
+   ]
+  },
+  "clarity": {
+   "type": "choice",
+   "instructions": "How much of the justice's speech can a listener understand?",
+   "criteria": [
+    {
+     "name": "almost_none",
+     "description": "Almost none"
+    },
+    {
+     "name": "some",
+     "description": "Some"
+    },
+    {
+     "name": "most",
+     "description": "Most"
+    },
+    {
+     "name": "all",
+     "description": "All"
+    }
+   ]
+  }
+ }
+}

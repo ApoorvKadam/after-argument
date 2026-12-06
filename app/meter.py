@@ -62,8 +62,8 @@ def key(model, request, input_bytes=None, digest=None):
 
 def cached(kind, k):
     p = DIR / kind / f"{k}.json"
-    if kind == "hume" and not p.exists():
-        p = SAVED / f"{k}.json"
+    if kind == "hume" and not p.exists():       # a saved answer: under its key, or with a leading "saved_" on a host that refuses a file name starting with a digit
+        p = next((q for q in (SAVED / f"{k}.json", SAVED / f"saved_{k}.json") if q.exists()), p)
     return json.loads(p.read_text()) if p.exists() else None
 
 

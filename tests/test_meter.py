@@ -81,3 +81,13 @@ def test_a_key_from_the_file_in_pieces_matches_the_saved_samples(saved_answers):
     for wav in sorted((court.DATA / "samples").glob("*.wav")):
         k = meter.key("hume-audio-decisions", court.LISTENING, digest=meter.file_sha(wav))
         assert k == meter.key("hume-audio-decisions", court.LISTENING, wav.read_bytes()) and meter.cached("hume", k), wav.name
+
+
+def test_a_saved_answer_is_found_under_a_name_the_host_accepts(tmp_path, monkeypatch):
+    """Some hosts refuse a secret file whose name starts with a digit, so a saved answer may carry a leading "saved_"."""
+    monkeypatch.setattr(meter, "SAVED", tmp_path)
+    monkeypatch.setattr(meter, "DIR", tmp_path / "cache")
+    (tmp_path / "saved_0abc.json").write_text('{"a": 1}')
+    (tmp_path / "1def.json").write_text('{"b": 2}')
+    assert meter.cached("hume", "0abc") == {"a": 1} and meter.cached("hume", "1def") == {"b": 2}
+    assert meter.cached("hume", "2ghi") is None and meter.cached("upload", "0abc") is None

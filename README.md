@@ -137,7 +137,7 @@ Hume's published price is $0.47 per million input tokens. Through December 2, 20
 - One labeler, 48 exchanges, in four cases. The test measures how well each system finds skeptical delivery in single exchanges; whether the ranked queue improves a fund's review decisions has not been tested with a portfolio manager, and needs a pilot.
 - The pages read every case from the petitioner's side and use the same position size for every case: $17.6 million, the median of the 39 stock positions in The Arbitrage Fund's August 31, 2026 holdings report to the SEC ([filing](https://www.sec.gov/Archives/edgar/data/1105076/000141036826106368/NPORT_WIX2_96885759_0826.htm)), about 2 percent of that merger-arbitrage fund's $886 million in net assets. No fund's actual positions in these cases are used. In a fund's own deployment, the side and position size would come from its records. For a fund on the respondent's side, the gap changes sign.
 - The three pending cases were selected from this term's recorded arguments, not from a fund's holdings.
-- The project's Hume key expires on December 8, 2026 at 4:33 PM Eastern. After that, Upload and ask on the deployed app returns saved answers for the three sample turns only and says so.
+- The deployed app uses the project's Hume key for live listening until January 7, 2027 at 9:00 AM Eastern. After that, Upload and ask returns saved answers for the three sample turns only and says so.
 - The public app limits live uploads per hour from one network address and the Hume tokens it counts per day, both held in memory, and keeps a lifetime token count on the server's own disk. All three start again from zero when the free host restarts or redeploys.
 
 ## Run it
